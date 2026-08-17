@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGE Athletic — Strength &amp; conditioning</title>
+<meta name="description" content="FORGE Athletic is a coach-led strength and conditioning gym. Small-group training, open gym 24/7, and a 6-week onboarding for every new member.">
+<style>
+:root{
+  --bg:#08090b;
+  --bg-2:#0e1014;
+  --panel:rgba(255,255,255,.045);
+  --panel-brd:rgba(255,255,255,.1);
+  --txt:#f2f4f5;
+  --mute:#8b939c;
+  --volt:#c8fa3c;
+  --volt-dim:#9ac41d;
+  --ember:#ff5a2b;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--font);
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+svg{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+h1{font-size:clamp(3rem,8.5vw,6.5rem)}
+h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+h3{font-size:1.2rem;letter-spacing:-.02em}
+.mono{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--volt);display:inline-flex;align-items:center;gap:.6rem;
+}
+.mono::before{content:"";width:22px;height:1px;background:var(--volt)}
+.lede{color:var(--mute);font-size:clamp(1rem,1.5vw,1.15rem);max-width:58ch}
+.out{color:transparent;-webkit-text-stroke:1.5px var(--volt)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;padding:1.05rem 2rem;
+  font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;border:1px solid var(--panel-brd);background:transparent;color:var(--txt);
+  cursor:pointer;position:relative;overflow:hidden;transition:.28s ease;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.btn:hover{border-color:var(--volt);color:var(--volt);background:rgba(200,250,60,.06)}
+.btn-volt{background:var(--volt);color:#08090b;border-color:var(--volt);font-weight:700}
+.btn-volt:hover{background:#dcff6e;color:#08090b;border-color:#dcff6e;box-shadow:0 0 34px rgba(200,250,60,.35)}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;top:0;z-index:80;background:rgba(8,9,11,.72);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+header.stuck{border-color:var(--panel-brd);background:rgba(8,9,11,.94)}
+nav{display:flex;align-items:center;gap:2rem;height:78px}
+.logo{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.2rem;letter-spacing:-.04em;text-transform:uppercase}
+.logo svg{width:30px;height:30px;flex:0 0 auto}
+.logo b{color:var(--volt)}
+.menu{display:flex;gap:2rem;margin-left:auto;list-style:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.menu a{color:var(--mute);transition:color .2s;position:relative}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--volt);transition:right .3s}
+.menu a:hover{color:var(--txt)}
+.menu a:hover::after{right:0}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--panel-brd);padding:.55rem;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--volt);margin:4px 0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(4rem,10vw,8rem) 0 clamp(3.5rem,7vw,6rem);overflow:hidden;isolation:isolate}
+.hero-photo{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,#08090b 26%,rgba(8,9,11,.72) 58%,rgba(8,9,11,.42) 100%);
+}
+.grid-bg{
+  position:absolute;inset:0;z-index:-2;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(110px);opacity:.42;pointer-events:none}
+.glow-a{width:520px;height:520px;background:#5b7a00;top:-160px;right:-90px}
+.glow-b{width:420px;height:420px;background:#ff5a2b;bottom:-200px;left:-120px;opacity:.2}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1{margin:1.4rem 0 1.6rem}
+.hero h1 .out{display:block}
+.hero-actions{display:flex;gap:1rem;margin:2.4rem 0 3rem;flex-wrap:wrap}
+.stats{display:flex;gap:3rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--panel-brd)}
+.stats strong{display:block;font-size:2.1rem;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--volt)}
+.stats span{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:.4rem;display:block}
+
+/* hero panel */
+.panel{
+  background:var(--panel);border:1px solid var(--panel-brd);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;
+  clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);
+}
+.hero-panel{padding:2rem}
+.hero-panel .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem;padding-bottom:1.2rem;border-bottom:1px solid var(--panel-brd)}
+.live{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ember);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,90,43,.6)}50%{opacity:.5;box-shadow:0 0 0 7px rgba(255,90,43,0)}}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.slot:last-of-type{border-bottom:0}
+.slot .t{font-family:var(--mono);font-size:.82rem;color:var(--volt);width:72px;flex:0 0 auto}
+.slot .n{font-weight:600;font-size:.95rem}
+.slot .n small{display:block;color:var(--mute);font-weight:400;font-size:.78rem}
+.spots{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.spots.low{color:var(--ember)}
+.spots.full{color:#5a616a}
+
+/* marquee */
+.mq{border-block:1px solid var(--panel-brd);background:var(--bg-2);overflow:hidden;white-space:nowrap;padding:1.1rem 0}
+.mq-track{display:inline-block;animation:mv 30s linear infinite}
+.mq-track span{font-size:1.6rem;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;padding:0 1.6rem;color:var(--mute)}
+.mq-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--volt-dim)}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(4rem,8vw,7rem) 0;position:relative}
+.sec-head{max-width:64ch;margin-bottom:3.4rem}
+.sec-head h2{margin:1.1rem 0 1.2rem}
+
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.prog{padding:2.2rem;transition:.3s ease;position:relative;overflow:hidden}
+.prog::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--volt);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
+}
+.prog:hover{background:rgba(255,255,255,.075);transform:translateY(-4px)}
+.prog:hover::after{transform:scaleX(1)}
+.prog .idx{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--volt);margin-bottom:1.8rem}
+.prog h3{margin-bottom:.8rem}
+.prog p{color:var(--mute);font-size:.94rem}
+.prog .meta{display:flex;gap:1.4rem;margin-top:1.6rem;padding-top:1.3rem;border-top:1px solid var(--panel-brd);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);flex-wrap:wrap}
+.prog .meta b{color:var(--txt);font-weight:600}
+
+/* schedule tabs */
+.tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.tab{
+  padding:.7rem 1.3rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;border:1px solid var(--panel-brd);background:transparent;
+  color:var(--mute);cursor:pointer;transition:.22s;
+}
+.tab:hover{color:var(--txt);border-color:rgba(255,255,255,.24)}
+.tab[aria-selected="true"]{background:var(--volt);color:#08090b;border-color:var(--volt);font-weight:700}
+.sched{display:none}
+.sched.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.srow{
+  display:grid;grid-template-columns:100px 1fr 160px 130px;gap:1.5rem;align-items:center;
+  padding:1.2rem 1.4rem;border-bottom:1px solid var(--panel-brd);transition:background .22s;
+}
+.srow:hover{background:rgba(255,255,255,.035)}
+.srow .time{font-family:var(--mono);font-size:.9rem;color:var(--volt)}
+.srow .cls{font-weight:700;font-size:1.02rem;text-transform:uppercase;letter-spacing:-.02em}
+.srow .coach-name{font-size:.88rem;color:var(--mute)}
+.srow .book{justify-self:end}
+
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.coach{position:relative;overflow:hidden;border:1px solid var(--panel-brd);background:var(--bg-2)}
+.coach figure{position:relative;overflow:hidden}
+.coach figure img{
+  width:100%;aspect-ratio:6/7.4;object-fit:cover;object-position:center 18%;display:block;
+  transition:transform .6s ease,filter .6s ease;filter:grayscale(1) contrast(1.12) brightness(.92);
+}
+.coach:hover figure img{transform:scale(1.05);filter:grayscale(0) contrast(1) brightness(1)}
+.coach .info{padding:1.4rem}
+.coach h3{font-size:1.05rem;margin-bottom:.3rem}
+.coach .spec{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--volt);margin-bottom:.8rem}
+.coach p{font-size:.86rem;color:var(--mute);line-height:1.55}
+
+/* onboarding steps */
+.rail{position:relative;display:grid;gap:0}
+.rstep{display:grid;grid-template-columns:120px 1fr;gap:2rem;padding:2.2rem 0;border-top:1px solid var(--panel-brd);align-items:start}
+.rstep:last-child{border-bottom:1px solid var(--panel-brd)}
+.rstep .wk{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--volt);padding-top:.35rem}
+.rstep h3{margin-bottom:.6rem}
+.rstep p{color:var(--mute);font-size:.96rem;max-width:66ch}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:start}
+.plan{padding:2.3rem}
+.plan.feat{border-color:var(--volt);background:rgba(200,250,60,.05);box-shadow:0 0 60px -20px rgba(200,250,60,.4)}
+.plan .pname{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--volt);margin-bottom:1.3rem}
+.plan .amt{font-size:3.2rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+.plan .amt sup{font-size:1.1rem;vertical-align:top;font-weight:600;margin-right:.15rem}
+.plan .per{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:.5rem 0 1.8rem}
+.plan ul{list-style:none;display:grid;gap:.85rem;margin-bottom:2rem;font-size:.92rem;color:var(--mute)}
+.plan li{display:flex;gap:.7rem;align-items:flex-start}
+.plan li svg{flex:0 0 auto;margin-top:.3rem}
+.plan li.off{opacity:.38}
+.plan .btn{width:100%;justify-content:center}
+
+/* testimonial */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.tcard{padding:2rem}
+.tcard p{font-size:.98rem;margin-bottom:1.6rem}
+.tcard .who{display:flex;align-items:center;gap:.8rem;padding-top:1.3rem;border-top:1px solid var(--panel-brd)}
+.tcard .ini{width:38px;height:38px;background:var(--volt);color:#08090b;display:grid;place-items:center;font-weight:800;font-size:.82rem}
+.tcard .who b{font-size:.9rem;display:block}
+.tcard .who span{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* cta */
+.cta{text-align:center;position:relative;overflow:hidden;border-block:1px solid var(--panel-brd);background:var(--bg-2);isolation:isolate}
+.cta-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cta-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.34}
+.cta-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 50% 50%,rgba(14,16,20,.72),#0e1014 82%)}
+.cta h2{margin:1.2rem auto 1.4rem;max-width:16ch}
+.cta .lede{margin:0 auto 2.4rem}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* join form */
+.join-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,4rem)}
+.contact-list{list-style:none;display:grid;gap:1.6rem;margin-top:2.4rem}
+.contact-list li{display:flex;gap:1rem;align-items:flex-start;padding-bottom:1.6rem;border-bottom:1px solid var(--panel-brd)}
+.contact-list b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--volt);margin-bottom:.35rem}
+.contact-list span{font-size:.95rem;color:var(--mute)}
+form{padding:2.2rem;display:grid;gap:1.3rem}
+label{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:.5rem}
+input,select,textarea{
+  width:100%;padding:.9rem 1rem;background:rgba(255,255,255,.04);
+  border:1px solid var(--panel-brd);color:var(--txt);font:inherit;font-size:.94rem;transition:.22s;
+}
+input::placeholder,textarea::placeholder{color:#5a616a}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--volt);background:rgba(200,250,60,.05)}
+select option{background:#0e1014;color:var(--txt)}
+textarea{resize:vertical;min-height:96px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.sent{display:none;border:1px solid var(--volt);background:rgba(200,250,60,.1);color:var(--volt);padding:.9rem 1.1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.fnote{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#5a616a;text-align:center}
+
+/* footer */
+footer{padding:4rem 0 2rem;border-top:1px solid var(--panel-brd)}
+.foot{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem}
+.foot p{color:var(--mute);font-size:.9rem;margin-top:1.1rem;max-width:32ch}
+.foot h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--volt);margin-bottom:1.2rem}
+.foot ul{list-style:none;display:grid;gap:.65rem;font-size:.92rem}
+.foot a{color:var(--mute);transition:color .2s}
+.foot a:hover{color:var(--volt)}
+.foot-bot{padding-top:1.8rem;border-top:1px solid var(--panel-brd);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#5a616a}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-grid,.join-grid{grid-template-columns:1fr}
+  .progs,.pricing,.tgrid{grid-template-columns:1fr 1fr}
+  .coaches{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{
+    display:grid;position:absolute;top:100%;left:0;right:0;background:#0e1014;
+    border-bottom:1px solid var(--panel-brd);padding:1.5rem;gap:1.2rem;
+  }
+  nav .btn{display:none}
+}
+@media (max-width:680px){
+  .progs,.pricing,.tgrid,.coaches,.foot,.pair{grid-template-columns:1fr}
+  .srow{grid-template-columns:80px 1fr;gap:.6rem 1rem}
+  .srow .coach-name{grid-column:2}
+  .srow .book{grid-column:2;justify-self:start;margin-top:.5rem}
+  .rstep{grid-template-columns:1fr;gap:.8rem}
+  .stats{gap:1.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2l13 7.5v13L16 30 3 22.5v-13L16 2Z" stroke="#c8fa3c" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M11 21V11h10M11 16h7" stroke="#f2f4f5" stroke-width="2.4" stroke-linecap="square"/>
+        </svg>
+        For<b>ge</b>
+      </a>
+      <ul class="menu" id="menu">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+        <li><a href="#start">Start here</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a href="#join" class="btn btn-volt">Free trial week</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true">
+    <img src="assets/hero.jpg" width="1600" height="1000" alt="" role="presentation">
+  </div>
+  <div class="grid-bg"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="mono">Coach-led · Bay District · 24/7 access</span>
+      <h1>Get strong.<span class="out">Stay strong.</span></h1>
+      <p class="lede">A strength and conditioning gym with actual coaches on the floor. Small groups, real programming, and a six-week onboarding so you never have to guess what you are doing.</p>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-volt">Claim your free week
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+        </a>
+        <a href="#schedule" class="btn">View the schedule</a>
+      </div>
+      <div class="stats">
+        <div><strong data-count="740">0</strong><span>Members strong</span></div>
+        <div><strong data-count="52">0</strong><span>Classes per week</span></div>
+        <div><strong data-count="11">0</strong><span>Certified coaches</span></div>
+        <div><strong data-count="24">0</strong><span>Hour access</span></div>
+      </div>
+    </div>
+
+    <div class="panel hero-panel">
+      <div class="head">
+        <span class="live"><i></i>Today · Live</span>
+        <span class="mono" style="color:var(--mute)">Bay District</span>
+      </div>
+      <div class="slot"><div class="t">06:00</div><div class="n">Barbell Strength<small>Coach Whitlock</small></div><span class="spots">4 spots</span></div>
+      <div class="slot"><div class="t">07:15</div><div class="n">Conditioning<small>Coach Tanaka</small></div><span class="spots low">1 spot</span></div>
+      <div class="slot"><div class="t">12:00</div><div class="n">Lunch Express<small>Coach Bello</small></div><span class="spots">7 spots</span></div>
+      <div class="slot"><div class="t">17:30</div><div class="n">Olympic Lifting<small>Coach Whitlock</small></div><span class="spots full">Waitlist</span></div>
+      <div class="slot"><div class="t">18:45</div><div class="n">Engine Room<small>Coach Haddad</small></div><span class="spots">3 spots</span></div>
+      <a href="#schedule" class="btn" style="width:100%;justify-content:center;margin-top:1.6rem">Full weekly schedule</a>
+    </div>
+  </div>
+</section>
+
+<div class="mq">
+  <div class="mq-track" id="mq">
+    <span>Squat</span><span>Press</span><span>Pull</span><span>Hinge</span><span>Carry</span><span>Repeat</span>
+    <span>Squat</span><span>Press</span><span>Pull</span><span>Hinge</span><span>Carry</span><span>Repeat</span>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="mono">What we run</span>
+      <h2>Six programs.<br>One system.</h2>
+      <p class="lede">Everything here feeds the same goal: you get measurably stronger, and you keep training for years instead of months.</p>
+    </div>
+    <div class="progs">
+      <article class="prog panel rv">
+        <div class="idx">/ 01</div>
+        <h3>Barbell Strength</h3>
+        <p>Squat, bench, deadlift and press on a progressive block. Numbers tracked in the app, weights adjusted by a coach who watched your last set.</p>
+        <div class="meta"><span>Cap <b>12</b></span><span>Level <b>All</b></span><span><b>60 min</b></span></div>
+      </article>
+      <article class="prog panel rv">
+        <div class="idx">/ 02</div>
+        <h3>Conditioning</h3>
+        <p>Mixed-modal work that builds an engine without wrecking you. Intervals, sleds, rowers and carries — scaled every single session.</p>
+        <div class="meta"><span>Cap <b>16</b></span><span>Level <b>All</b></span><span><b>45 min</b></span></div>
+      </article>
+      <article class="prog panel rv">
+        <div class="idx">/ 03</div>
+        <h3>Olympic Lifting</h3>
+        <p>Snatch and clean &amp; jerk from the ground up. Technique-first, video reviewed, and yes — beginners genuinely are welcome here.</p>
+        <div class="meta"><span>Cap <b>8</b></span><span>Level <b>Int+</b></span><span><b>75 min</b></span></div>
+      </article>
+      <article class="prog panel rv">
+        <div class="idx">/ 04</div>
+        <h3>Engine Room</h3>
+        <p>Pure aerobic capacity. Bikes, rowers, ski ergs and a heart-rate cap you are not allowed to exceed. Harder than it sounds.</p>
+        <div class="meta"><span>Cap <b>14</b></span><span>Level <b>All</b></span><span><b>50 min</b></span></div>
+      </article>
+      <article class="prog panel rv">
+        <div class="idx">/ 05</div>
+        <h3>1:1 Coaching</h3>
+        <p>Individual programming for a competition, a return from injury, or the fact that you want someone paying attention to only you.</p>
+        <div class="meta"><span>Cap <b>1</b></span><span>Level <b>All</b></span><span><b>60 min</b></span></div>
+      </article>
+      <article class="prog panel rv">
+        <div class="idx">/ 06</div>
+        <h3>Open Gym</h3>
+        <p>Fob access from 4am to midnight, every day. Fifteen platforms, full dumbbell rack to 50kg, and a coach on the floor most hours.</p>
+        <div class="meta"><span>Cap <b>—</b></span><span>Level <b>All</b></span><span><b>24/7</b></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" style="background:var(--bg-2);border-block:1px solid var(--panel-brd)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="mono">Timetable</span>
+      <h2>Fifty-two classes<br>a week.</h2>
+      <p class="lede">Book from the app up to seven days out. Cancel free up to two hours before and your credit comes straight back.</p>
+    </div>
+
+    <div class="tabs rv" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-day="mon">Mon</button>
+      <button class="tab" role="tab" aria-selected="false" data-day="tue">Tue</button>
+      <button class="tab" role="tab" aria-selected="false" data-day="wed">Wed</button>
+      <button class="tab" role="tab" aria-selected="false" data-day="thu">Thu</button>
+      <button class="tab" role="tab" aria-selected="false" data-day="fri">Fri</button>
+      <button class="tab" role="tab" aria-selected="false" data-day="sat">Sat</button>
+    </div>
+
+    <div class="panel rv" style="padding:.4rem 0">
+      <div class="sched on" id="mon">
+        <div class="srow"><span class="time">06:00</span><span class="cls">Barbell Strength</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">07:15</span><span class="cls">Conditioning</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">12:00</span><span class="cls">Lunch Express</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">17:30</span><span class="cls">Olympic Lifting</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Waitlist</a></div>
+        <div class="srow"><span class="time">18:45</span><span class="cls">Engine Room</span><span class="coach-name">Coach Haddad</span><a href="#join" class="btn book">Book</a></div>
+      </div>
+      <div class="sched" id="tue">
+        <div class="srow"><span class="time">06:00</span><span class="cls">Conditioning</span><span class="coach-name">Coach Haddad</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">07:15</span><span class="cls">Barbell Strength</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">12:00</span><span class="cls">Engine Room</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">17:30</span><span class="cls">Barbell Strength</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">19:00</span><span class="cls">Beginners' Block</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Book</a></div>
+      </div>
+      <div class="sched" id="wed">
+        <div class="srow"><span class="time">06:00</span><span class="cls">Barbell Strength</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">07:15</span><span class="cls">Olympic Lifting</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">12:00</span><span class="cls">Lunch Express</span><span class="coach-name">Coach Haddad</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">17:30</span><span class="cls">Conditioning</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Waitlist</a></div>
+        <div class="srow"><span class="time">18:45</span><span class="cls">Engine Room</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+      </div>
+      <div class="sched" id="thu">
+        <div class="srow"><span class="time">06:00</span><span class="cls">Engine Room</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">07:15</span><span class="cls">Barbell Strength</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">12:00</span><span class="cls">Conditioning</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">17:30</span><span class="cls">Olympic Lifting</span><span class="coach-name">Coach Haddad</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">19:00</span><span class="cls">Beginners' Block</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Book</a></div>
+      </div>
+      <div class="sched" id="fri">
+        <div class="srow"><span class="time">06:00</span><span class="cls">Barbell Strength</span><span class="coach-name">Coach Haddad</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">07:15</span><span class="cls">Conditioning</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">12:00</span><span class="cls">Lunch Express</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">17:00</span><span class="cls">Friday Team Session</span><span class="coach-name">All coaches</span><a href="#join" class="btn book">Book</a></div>
+      </div>
+      <div class="sched" id="sat">
+        <div class="srow"><span class="time">08:00</span><span class="cls">Weekend Strength</span><span class="coach-name">Coach Whitlock</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">09:30</span><span class="cls">Partner Conditioning</span><span class="coach-name">Coach Tanaka</span><a href="#join" class="btn book">Book</a></div>
+        <div class="srow"><span class="time">11:00</span><span class="cls">Intro Session · Free</span><span class="coach-name">Coach Bello</span><a href="#join" class="btn book">Book</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="mono">The floor team</span>
+      <h2>Coaches, not<br>rep counters.</h2>
+      <p class="lede">Every coach here holds a recognised S&amp;C certification and spends most of the week actually training people, not selling memberships.</p>
+    </div>
+    <div class="coaches">
+      <div class="coach rv">
+        <figure>
+          <img src="assets/coach-1.jpg" width="600" height="740" loading="lazy"
+               alt="Portrait of Dane Whitlock, Head Coach">
+        </figure>
+        <div class="info"><h3>Dane Whitlock</h3><div class="spec">Head Coach · Weightlifting</div><p>National-level lifter, twelve years coaching. Will fix your squat in one session and then remind you about it forever.</p></div>
+      </div>
+      <div class="coach rv">
+        <figure>
+          <img src="assets/coach-2.jpg" width="600" height="740" loading="lazy"
+               alt="Portrait of Kenji Tanaka, Conditioning Lead">
+        </figure>
+        <div class="info"><h3>Kenji Tanaka</h3><div class="spec">Conditioning Lead</div><p>Former 800m runner turned energy-systems nerd. Builds the engine sessions everybody complains about and then repeats.</p></div>
+      </div>
+      <div class="coach rv">
+        <figure>
+          <img src="assets/coach-3.jpg" width="600" height="740" loading="lazy"
+               alt="Portrait of Sami Haddad, Rehab and Return-to-Lift coach">
+        </figure>
+        <div class="info"><h3>Sami Haddad</h3><div class="spec">Rehab &amp; Return-to-Lift</div><p>Physiotherapist and coach. Handles every member coming back from injury, and the reason our injury rate is what it is.</p></div>
+      </div>
+      <div class="coach rv">
+        <figure>
+          <img src="assets/coach-4.jpg" width="600" height="740" loading="lazy"
+               alt="Portrait of Tomas Bello, Onboarding coach">
+        </figure>
+        <div class="info"><h3>Tomas Bello</h3><div class="spec">Onboarding · Beginners</div><p>Runs every new member's first six weeks. Endlessly patient with people who have never touched a barbell before.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START HERE -->
+<section id="start" style="background:var(--bg-2);border-block:1px solid var(--panel-brd)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="mono">Your first six weeks</span>
+      <h2>Nobody gets thrown<br>in the deep end.</h2>
+      <p class="lede">Every member — beginner or ex-competitor — goes through the same structured onboarding before joining general classes.</p>
+    </div>
+    <div class="rail">
+      <div class="rstep rv"><div class="wk">Week 0</div><div><h3>Assessment &amp; conversation</h3><p>Ninety minutes with a coach. Movement screen, injury history, what you actually want out of this, and an honest conversation about what your schedule can support.</p></div></div>
+      <div class="rstep rv"><div class="wk">Weeks 1–2</div><div><h3>Movement fundamentals</h3><p>Four one-to-one sessions covering the six patterns everything else is built on. You leave knowing how to squat, hinge, press, pull, carry and brace — properly.</p></div></div>
+      <div class="rstep rv"><div class="wk">Weeks 3–4</div><div><h3>Beginners' Block</h3><p>Small-group sessions capped at six, running the same programming as the main floor at a load that suits you. This is where it stops feeling intimidating.</p></div></div>
+      <div class="rstep rv"><div class="wk">Weeks 5–6</div><div><h3>Into general classes</h3><p>You join the full timetable with a coach shadowing your first few sessions. Your numbers are in the app and your next twelve-week block is already written.</p></div></div>
+      <div class="rstep rv"><div class="wk">Ongoing</div><div><h3>Re-test every twelve weeks</h3><p>Strength numbers, conditioning benchmarks and body composition if you want it. Then the programme gets rewritten around what the data actually says.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="mono">Membership</span>
+      <h2>No contracts.<br>No sign-up fee.</h2>
+      <p class="lede">Cancel any time from your account page. We would rather you stayed because it works than because you were locked in.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan panel rv">
+        <div class="pname">Open</div>
+        <div class="amt"><sup>$</sup>69</div>
+        <div class="per">Per month</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>24/7 open gym access</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Full equipment floor</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>App programming library</li>
+          <li class="off"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#8b939c" stroke-width="2.2" stroke-linecap="square"/></svg>Coached classes</li>
+          <li class="off"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#8b939c" stroke-width="2.2" stroke-linecap="square"/></svg>Six-week onboarding</li>
+        </ul>
+        <a href="#join" class="btn">Choose Open</a>
+      </div>
+
+      <div class="plan panel feat rv">
+        <div class="pname">Full · Most popular</div>
+        <div class="amt"><sup>$</sup>129</div>
+        <div class="per">Per month</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Everything in Open</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Unlimited coached classes</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Full six-week onboarding</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Quarterly re-testing</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Individual programming</li>
+        </ul>
+        <a href="#join" class="btn btn-volt">Choose Full</a>
+      </div>
+
+      <div class="plan panel rv">
+        <div class="pname">Performance</div>
+        <div class="amt"><sup>$</sup>249</div>
+        <div class="per">Per month</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Everything in Full</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Two 1:1 sessions monthly</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Bespoke competition prep</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Nutrition consultation</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.4 3.4L13 5" stroke="#c8fa3c" stroke-width="2.2" stroke-linecap="square"/></svg>Direct coach messaging</li>
+        </ul>
+        <a href="#join" class="btn">Choose Performance</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="tgrid">
+      <div class="tcard panel rv">
+        <p>“I had been going to commercial gyms for six years and never got stronger. Eight months here and I have added 40kg to my deadlift. The difference is somebody was actually watching.”</p>
+        <div class="who"><div class="ini">JO</div><div><b>Joanna O.</b><span>Member · 2 years</span></div></div>
+      </div>
+      <div class="tcard panel rv">
+        <p>“Came back after a shoulder reconstruction terrified of pressing anything. Sami rebuilt it over four months. I am now overhead pressing more than before the injury.”</p>
+        <div class="who"><div class="ini">RM</div><div><b>Rafael M.</b><span>Member · 3 years</span></div></div>
+      </div>
+      <div class="tcard panel rv">
+        <p>“The onboarding is the whole thing. Six weeks of being taught properly before anyone let me near a heavy barbell — I have never once felt out of place here.”</p>
+        <div class="who"><div class="ini">SB</div><div><b>Sana B.</b><span>Member · 14 months</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-photo" aria-hidden="true">
+    <img src="assets/cta.jpg" width="1600" height="800" loading="lazy" alt="" role="presentation">
+  </div>
+  <div class="wrap rv">
+    <span class="mono" style="justify-content:center">No card required</span>
+    <h2>Train free for a week.</h2>
+    <p class="lede">Full access, every class, all seven days. Bring a friend. If it is not for you, you walk away having lost nothing but a week of good training.</p>
+    <div class="cta-actions">
+      <a href="#join" class="btn btn-volt">Claim your free week</a>
+      <a href="#schedule" class="btn">See the schedule first</a>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="wrap join-grid">
+    <div class="rv">
+      <span class="mono">Get started</span>
+      <h2 style="margin:1.1rem 0 1.2rem">Book your<br>intro session.</h2>
+      <p class="lede">Ninety minutes with a coach, no pressure and no sales pitch. Wear whatever you train in.</p>
+      <ul class="contact-list">
+        <li><div><b>Location</b><span>Unit 7, Fulton Works, Bay District, Portland OR 97209</span></div></li>
+        <li><div><b>Contact</b><span>(555) 041-9090 · train@forgeathletic.example</span></div></li>
+        <li style="border-bottom:0"><div><b>Staffed hours</b><span>Mon–Fri 05:30–20:30 · Sat 07:30–14:00 · Sun 09:00–13:00<br>Fob access 04:00–00:00 daily</span></div></li>
+      </ul>
+    </div>
+
+    <form class="panel rv" id="jf" novalidate>
+      <div class="sent" id="sent">Locked in — a coach will call you within 24 hours to set your intro time.</div>
+      <div class="pair">
+        <div><label for="fn">First name</label><input id="fn" required placeholder="Alex"></div>
+        <div><label for="ln">Last name</label><input id="ln" required placeholder="Mercer"></div>
+      </div>
+      <div class="pair">
+        <div><label for="em">Email</label><input id="em" type="email" required placeholder="alex@example.com"></div>
+        <div><label for="ph">Phone</label><input id="ph" type="tel" placeholder="(555) 000-0000"></div>
+      </div>
+      <div class="pair">
+        <div>
+          <label for="ex">Training experience</label>
+          <select id="ex">
+            <option>Complete beginner</option>
+            <option>Some gym experience</option>
+            <option>Trained for years</option>
+            <option>Competitive athlete</option>
+            <option>Returning from injury</option>
+          </select>
+        </div>
+        <div>
+          <label for="gl">Primary goal</label>
+          <select id="gl">
+            <option>Get stronger</option>
+            <option>Build conditioning</option>
+            <option>Body composition</option>
+            <option>Competition prep</option>
+            <option>General health</option>
+          </select>
+        </div>
+      </div>
+      <div><label for="ms">Anything we should know?</label><textarea id="ms" placeholder="Injuries, schedule constraints, what you have tried before…"></textarea></div>
+      <button type="submit" class="btn btn-volt" style="justify-content:center">Book my free intro</button>
+      <p class="fnote">No card required · No contract · Cancel anytime</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2l13 7.5v13L16 30 3 22.5v-13L16 2Z" stroke="#c8fa3c" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11 21V11h10M11 16h7" stroke="#f2f4f5" stroke-width="2.4" stroke-linecap="square"/>
+          </svg>
+          For<b>ge</b>
+        </a>
+        <p>Coach-led strength and conditioning in Bay District. Open 04:00–00:00, every single day.</p>
+      </div>
+      <div><h4>Train</h4><ul><li><a href="#programs">Programs</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#start">Start here</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Gym</h4><ul><li><a href="#coaches">Coaches</a></li><li><a href="#join">Facility</a></li><li><a href="#join">Careers</a></li><li><a href="#join">Contact</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">Strava club</a></li><li><a href="#">Newsletter</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Forge Athletic — a demonstration template</span>
+      <span>Privacy · Terms · Member handbook</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var hdr=document.getElementById('hdr');
+addEventListener('scroll',function(){hdr.classList.toggle('stuck',scrollY>10);},{passive:true});
+
+var b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open');});
+
+// reveal
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el);});
+
+// schedule tabs
+var tabs=document.querySelectorAll('.tab');
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.sched').forEach(function(s){s.classList.remove('on');});
+    document.getElementById(t.dataset.day).classList.add('on');
+  });
+});
+
+// count-up stats
+var counted=false;
+var cio=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting||counted)return;
+    counted=true;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target=+el.dataset.count,cur=0,step=Math.max(1,Math.round(target/44));
+      var id=setInterval(function(){
+        cur+=step;
+        if(cur>=target){cur=target;clearInterval(id);}
+        el.textContent=cur;
+      },26);
+    });
+  });
+},{threshold:.4});
+var s=document.querySelector('.stats');
+if(s)cio.observe(s);
+
+// pause marquee on hover
+var mq=document.getElementById('mq');
+mq.parentElement.addEventListener('mouseenter',function(){mq.style.animationPlayState='paused';});
+mq.parentElement.addEventListener('mouseleave',function(){mq.style.animationPlayState='running';});
+
+document.getElementById('jf').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.reportValidity();return;}
+  var el=document.getElementById('sent');
+  el.style.display='block';this.reset();
+  el.scrollIntoView({block:'center',behavior:'smooth'});
+});
+</script>
+</body>
+</html>

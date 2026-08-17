@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitcombe &amp; Ross — Attorneys at Law</title>
+<meta name="description" content="Whitcombe &amp; Ross is a litigation and corporate law firm established 1962. Commercial disputes, private client, employment and real estate counsel.">
+<style>
+:root{
+  --navy:#111d2e;
+  --navy-2:#1b2c42;
+  --ink:#16202c;
+  --body:#4b5563;
+  --ivory:#faf8f4;
+  --paper:#ffffff;
+  --gold:#9a7b3f;
+  --gold-lt:#c4a463;
+  --rule:#ddd6c9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif);color:var(--ink);background:var(--paper);
+  line-height:1.72;font-size:17px;-webkit-font-smoothing:antialiased;
+}
+svg{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+.narrow{width:min(760px,100% - 3rem);margin-inline:auto}
+
+/* ---------- editorial type ---------- */
+h1,h2,h3,h4{font-weight:400;line-height:1.2;letter-spacing:.005em}
+h1{font-size:clamp(2.5rem,5.6vw,4.25rem)}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+h3{font-size:1.28rem}
+.kicker{
+  font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;
+}
+.kicker.on-dark{color:var(--gold-lt)}
+.lede{font-size:1.14rem;color:var(--body);line-height:1.78}
+.rule{width:52px;height:1px;background:var(--gold);margin:1.6rem 0}
+.rule.mid{margin-inline:auto}
+p + p{margin-top:1.1rem}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block;font-family:var(--sans);font-size:.73rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;padding:1.05rem 2.3rem;
+  border:1px solid var(--gold);color:var(--gold);background:transparent;
+  cursor:pointer;transition:.3s ease;
+}
+.btn:hover{background:var(--gold);color:#fff}
+.btn-solid{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-solid:hover{background:var(--gold);border-color:var(--gold)}
+.btn-light{border-color:rgba(255,255,255,.42);color:#fff}
+.btn-light:hover{background:#fff;border-color:#fff;color:var(--navy)}
+
+/* ---------- masthead ---------- */
+.topbar{
+  background:var(--navy);color:#c3ccd8;font-family:var(--sans);
+  font-size:.72rem;letter-spacing:.1em;padding:.6rem 0;
+}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar a:hover{color:var(--gold-lt)}
+header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+}
+nav{display:flex;align-items:center;gap:2rem;height:88px;transition:height .3s}
+header.stuck nav{height:66px}
+.wordmark{display:flex;align-items:center;gap:.85rem}
+.crest{width:34px;height:40px;flex:0 0 auto}
+.wordmark .name{font-size:1.22rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.1}
+.wordmark .sub{font-family:var(--sans);font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.18rem}
+.menu{display:flex;gap:2.1rem;margin-left:auto;font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.menu a{color:var(--ink);padding-bottom:.2rem;border-bottom:1px solid transparent;transition:.25s}
+.menu a:hover{color:var(--gold);border-color:var(--gold)}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:24px;height:1px;background:var(--ink);margin:6px 0;transition:.25s}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--navy);color:#fff;text-align:center;
+  padding:clamp(5rem,11vw,9rem) 0 clamp(4.5rem,9vw,7rem);position:relative;overflow:hidden;
+  isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(17,29,46,.90),rgba(17,29,46,.95));
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border:1px solid rgba(196,164,99,.18);pointer-events:none;
+}
+.hero::before{inset:24px}
+.hero::after{inset:32px}
+.hero h1{margin-bottom:1.6rem;position:relative}
+.hero h1 i{font-style:italic;color:var(--gold-lt)}
+.hero .lede{color:#b9c4d2;max-width:62ch;margin-inline:auto;position:relative}
+.hero-actions{margin-top:2.8rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.est{
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold-lt);margin-bottom:2rem;position:relative;
+}
+
+/* credential band */
+.creds{border-bottom:1px solid var(--rule);background:var(--ivory)}
+.creds .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.creds div{padding:2.6rem 1rem;border-left:1px solid var(--rule)}
+.creds div:first-child{border-left:0}
+.creds strong{display:block;font-size:2.3rem;line-height:1;margin-bottom:.5rem;color:var(--navy)}
+.creds span{font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--body)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.center{text-align:center}
+.sec-head{margin-bottom:3.6rem}
+.sec-head.center{max-width:62ch;margin-inline:auto;margin-bottom:3.6rem}
+.sec-head h2{margin-bottom:1.2rem}
+
+/* practice areas */
+.areas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.area{padding:2.9rem 2.4rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background .3s;position:relative}
+.area:hover{background:var(--ivory)}
+.area .num{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;color:var(--gold);margin-bottom:1.3rem}
+.area h3{margin-bottom:.8rem}
+.area p{font-size:.98rem;color:var(--body);line-height:1.68}
+.area .more{
+  font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--navy);margin-top:1.5rem;display:inline-block;
+  border-bottom:1px solid var(--gold);padding-bottom:.2rem;
+}
+.area:hover .more{color:var(--gold)}
+
+/* letter / about */
+.about{background:var(--ivory);border-block:1px solid var(--rule)}
+.letter-photo{margin:0 0 3.2rem;overflow:hidden;border:1px solid var(--rule)}
+.letter-photo img{width:100%;aspect-ratio:12/4.6;object-fit:cover;display:block;filter:sepia(.16) contrast(1.03)}
+.letter{column-count:2;column-gap:3.4rem;color:var(--body);font-size:1.03rem}
+.letter p:first-child::first-letter{
+  float:left;font-size:4.4rem;line-height:.82;padding:.1rem .6rem .1rem 0;color:var(--navy);
+}
+.sig{margin-top:2.4rem;text-align:center}
+.sig svg{margin:0 auto .8rem}
+.sig b{font-weight:400;font-size:1.05rem;display:block}
+.sig span{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+/* attorneys */
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2rem}
+.person figure{background:var(--ivory);border:1px solid var(--rule);margin-bottom:1.3rem;overflow:hidden}
+.person figure img{
+  width:100%;aspect-ratio:6/7.4;object-fit:cover;object-position:center 22%;display:block;
+  filter:grayscale(1) contrast(1.04);transition:transform .6s ease;
+}
+.person:hover figure img{transform:scale(1.04)}
+.person h3{font-size:1.12rem;margin-bottom:.25rem}
+.person .role{font-family:var(--sans);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.person p{font-size:.9rem;color:var(--body);line-height:1.6}
+
+/* case results */
+.results{background:var(--navy);color:#fff}
+.results .lede{color:#b9c4d2}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(196,164,99,.28)}
+.res{padding:2.8rem 2.2rem;border-bottom:1px solid rgba(196,164,99,.28);border-right:1px solid rgba(196,164,99,.28)}
+.res:nth-child(3n){border-right:0}
+.res strong{display:block;font-size:2.1rem;color:var(--gold-lt);line-height:1.1;margin-bottom:.7rem}
+.res p{font-size:.95rem;color:#b9c4d2;line-height:1.66}
+.res .tag{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#7f8ea3;margin-top:1.1rem}
+.disclaim{font-family:var(--sans);font-size:.72rem;color:#7f8ea3;margin-top:2.4rem;text-align:center;letter-spacing:.02em}
+
+/* testimonial */
+.pull{text-align:center;max-width:800px;margin-inline:auto}
+.pull blockquote{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.55;font-style:italic;color:var(--navy)}
+.pull cite{display:block;font-style:normal;font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:2rem}
+.quotemark{font-size:4rem;color:var(--gold);line-height:.6;display:block;margin-bottom:1rem}
+
+/* consult */
+.consult{background:var(--ivory);border-block:1px solid var(--rule)}
+.consult-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem)}
+.office{border-top:1px solid var(--rule);padding-top:1.4rem;margin-top:1.9rem}
+.office h4{font-size:1.05rem;margin-bottom:.4rem}
+.office p{font-size:.95rem;color:var(--body)}
+form{display:grid;gap:1.4rem}
+label{font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:.55rem;color:var(--navy)}
+input,select,textarea{
+  width:100%;padding:.85rem 0;border:0;border-bottom:1px solid var(--rule);
+  background:transparent;font-family:var(--serif);font-size:1rem;color:var(--ink);transition:border-color .25s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{resize:vertical;min-height:92px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.privacy{font-family:var(--sans);font-size:.72rem;color:var(--body);line-height:1.6}
+.sent{display:none;border:1px solid var(--gold);background:#fff;padding:1rem 1.2rem;font-size:.95rem;color:var(--navy)}
+
+/* footer */
+footer{background:var(--navy);color:#93a1b3;padding:4.5rem 0 2rem;font-size:.92rem}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot .wordmark .name{color:#fff}
+.foot p{margin-top:1.2rem;max-width:34ch;font-size:.92rem}
+.foot h4{font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:1.2rem}
+.foot ul{list-style:none;display:grid;gap:.65rem;font-size:.92rem}
+.foot a:hover{color:var(--gold-lt)}
+.foot-bot{padding-top:1.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--sans);font-size:.7rem;letter-spacing:.06em;color:#6d7c90}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .areas{grid-template-columns:1fr 1fr}
+  .people{grid-template-columns:1fr 1fr}
+  .res-grid{grid-template-columns:1fr 1fr}
+  .res:nth-child(3n){border-right:1px solid rgba(196,164,99,.28)}
+  .res:nth-child(2n){border-right:0}
+  .consult-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .creds .wrap{grid-template-columns:1fr 1fr}
+  .creds div:nth-child(3){border-left:0}
+  .creds div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{
+    display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--rule);padding:1.6rem 1.5rem;gap:1.2rem;
+  }
+}
+@media (max-width:640px){
+  .areas,.people,.res-grid,.foot,.creds .wrap,.pair{grid-template-columns:1fr}
+  .res{border-right:0!important}
+  .letter{column-count:1}
+  .creds div{border-left:0;border-bottom:1px solid var(--rule)}
+  .hero::before{inset:14px}.hero::after{inset:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Established 1962 · Boston · Providence · Hartford</span>
+    <span><a href="tel:+15550188400">+1 (555) 018-8400</a> &nbsp;·&nbsp; <a href="#consult">Client portal</a></span>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="wordmark">
+        <svg class="crest" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+          <path d="M17 1l15 6v13c0 10-6.5 16.5-15 19C8.5 36.5 2 30 2 20V7l15-6Z" stroke="#9a7b3f" stroke-width="1.4" fill="#faf8f4"/>
+          <path d="M17 9v18M10 15h14M11.5 15l-3 6h6l-3-6ZM22.5 15l-3 6h6l-3-6Z" stroke="#111d2e" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span>
+          <span class="name">Whitcombe &amp; Ross</span>
+          <span class="sub">Attorneys at Law</span>
+        </span>
+      </a>
+      <ul class="menu" id="menu">
+        <li><a href="#practice">Practice areas</a></li>
+        <li><a href="#firm">The firm</a></li>
+        <li><a href="#attorneys">Attorneys</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#consult">Contact</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/hero.jpg" width="1700" height="1000"
+         alt="" role="presentation">
+  </div>
+  <div class="narrow">
+    <div class="est">Established MCMLXII</div>
+    <h1>Counsel of <i>consequence</i>, since 1962.</h1>
+    <p class="lede">A litigation and corporate practice serving closely held businesses, institutions and private clients across New England — with the discipline of a large firm and the attention of a small one.</p>
+    <div class="hero-actions">
+      <a href="#consult" class="btn btn-light">Request a consultation</a>
+      <a href="#practice" class="btn btn-light">Practice areas</a>
+    </div>
+  </div>
+</section>
+
+<div class="creds">
+  <div class="wrap">
+    <div><strong>63</strong><span>Years in practice</span></div>
+    <div><strong>28</strong><span>Attorneys &amp; counsel</span></div>
+    <div><strong>$1.4B</strong><span>Recovered for clients</span></div>
+    <div><strong>3</strong><span>New England offices</span></div>
+  </div>
+</div>
+
+<!-- PRACTICE -->
+<section id="practice">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="kicker">Practice areas</div>
+      <h2>Six disciplines. One standard.</h2>
+      <div class="rule mid"></div>
+      <p class="lede">We decline more matters than we accept. The work we take on receives the partner attention it was retained for.</p>
+    </div>
+    <div class="areas">
+      <article class="area rv">
+        <div class="num">01</div>
+        <h3>Commercial litigation</h3>
+        <p>Contract and partnership disputes, shareholder actions, trade secret and non-compete matters. Tried in state and federal court, and arbitrated where discretion demands it.</p>
+        <span class="more">Learn more</span>
+      </article>
+      <article class="area rv">
+        <div class="num">02</div>
+        <h3>Corporate &amp; transactional</h3>
+        <p>Formation, governance, financing rounds, and the sale or acquisition of privately held companies from $2M to $300M in enterprise value.</p>
+        <span class="more">Learn more</span>
+      </article>
+      <article class="area rv">
+        <div class="num">03</div>
+        <h3>Employment law</h3>
+        <p>Counsel to employers on handbooks, classification, executive agreements and separations — and defence when a claim is nonetheless filed.</p>
+        <span class="more">Learn more</span>
+      </article>
+      <article class="area rv">
+        <div class="num">04</div>
+        <h3>Private client &amp; estates</h3>
+        <p>Wills, trusts, generational transfer and probate administration for families whose affairs have grown more complicated than a form can address.</p>
+        <span class="more">Learn more</span>
+      </article>
+      <article class="area rv">
+        <div class="num">05</div>
+        <h3>Real estate</h3>
+        <p>Acquisition, development, leasing and land use — including permitting appeals before municipal boards throughout the Commonwealth.</p>
+        <span class="more">Learn more</span>
+      </article>
+      <article class="area rv">
+        <div class="num">06</div>
+        <h3>Appellate practice</h3>
+        <p>Appeals and dispositive motion work, including matters tried by other counsel. Twenty-two arguments before the First Circuit.</p>
+        <span class="more">Learn more</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FIRM LETTER -->
+<section class="about" id="firm">
+  <div class="narrow">
+    <div class="sec-head center rv">
+      <div class="kicker">The firm</div>
+      <h2>A letter from the managing partner</h2>
+      <div class="rule mid"></div>
+    </div>
+    <div class="letter-photo rv">
+      <img src="assets/letter.jpg" width="1100" height="760" loading="lazy"
+           alt="Bound antique law reports on the shelves of the firm's Devonshire Street library">
+    </div>
+    <div class="letter rv">
+      <p>When Arthur Whitcombe and Eleanor Ross opened a two-room office on Devonshire Street in 1962, they wrote down a single operating rule and pinned it above the desk: <em>tell the client the truth early, even when it costs the firm the fee.</em> That card is still framed in our reception.</p>
+      <p>Six decades later, the firm is larger and the matters more complex, but the rule has not changed. We will tell you at the outset whether your position is strong, whether litigation is likely to be worth its cost, and whether the settlement on the table is better than the verdict you are hoping for.</p>
+      <p>Our clients are the businesses and families of this region — manufacturers, hospitals, developers, and the people who built them. Many have been with us across three generations. That is not an accident of loyalty; it is the compound interest of candour.</p>
+      <p>If your matter is one we can genuinely help with, we will say so plainly. If it is not, we will tell you who can.</p>
+    </div>
+    <div class="sig rv">
+      <svg width="150" height="46" viewBox="0 0 150 46" fill="none" aria-hidden="true">
+        <path d="M6 34c10-16 16-26 20-26s2 22 8 22 10-20 16-20 4 18 10 18 12-16 18-16 6 12 12 12 14-8 18-14" stroke="#111d2e" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M100 40c14 0 30-2 44-6" stroke="#9a7b3f" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <b>Margaret Whitcombe-Adeyemi</b>
+      <span>Managing Partner</span>
+    </div>
+  </div>
+</section>
+
+<!-- ATTORNEYS -->
+<section id="attorneys">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="kicker">Attorneys</div>
+      <h2>The people who will do the work.</h2>
+      <div class="rule mid"></div>
+      <p class="lede">Not the ones who pitch it. Every matter is supervised by the partner you meet at intake.</p>
+    </div>
+    <div class="people">
+      <div class="person rv">
+        <figure>
+          <img src="assets/atty-1.jpg" width="600" height="760" loading="lazy"
+               alt="Portrait of Margaret Whitcombe-Adeyemi, Managing Partner">
+        </figure>
+        <h3>M. Whitcombe-Adeyemi</h3>
+        <div class="role">Managing Partner</div>
+        <p>Commercial litigation and appellate practice. Harvard Law, 1994. Fellow, American College of Trial Lawyers.</p>
+      </div>
+      <div class="person rv">
+        <figure>
+          <img src="assets/atty-2.jpg" width="600" height="760" loading="lazy"
+               alt="Portrait of Daniel Ross III, Senior Partner">
+        </figure>
+        <h3>Daniel Ross III</h3>
+        <div class="role">Senior Partner</div>
+        <p>Corporate and transactional. Led 140+ closings for privately held New England companies since 1998.</p>
+      </div>
+      <div class="person rv">
+        <figure>
+          <img src="assets/atty-3.jpg" width="600" height="760" loading="lazy"
+               alt="Portrait of Priya Raghavan, Partner">
+        </figure>
+        <h3>Priya Raghavan</h3>
+        <div class="role">Partner</div>
+        <p>Employment counsel and defence. Former Assistant Attorney General, Commonwealth of Massachusetts.</p>
+      </div>
+      <div class="person rv">
+        <figure>
+          <img src="assets/atty-4.jpg" width="600" height="760" loading="lazy"
+               alt="Portrait of Charles Okonjo, Partner">
+        </figure>
+        <h3>Charles Okonjo</h3>
+        <div class="role">Partner</div>
+        <p>Private client and estates. Certified specialist in estate planning; adjunct lecturer, BU School of Law.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="kicker on-dark">Representative matters</div>
+      <h2 style="color:#fff">Outcomes of record.</h2>
+      <div class="rule mid"></div>
+      <p class="lede">A selection of matters concluded in the last decade, reported with client consent.</p>
+    </div>
+    <div class="res-grid">
+      <div class="res rv"><strong>$42.6M</strong><p>Jury verdict for a regional manufacturer in a breach of supply agreement and trade secret misappropriation action.</p><div class="tag">Superior Court · 2023</div></div>
+      <div class="res rv"><strong>Dismissed</strong><p>Class action against a healthcare client dismissed at the pleading stage; affirmed unanimously on appeal.</p><div class="tag">First Circuit · 2022</div></div>
+      <div class="res rv"><strong>$310M</strong><p>Represented the founding family in the sale of a fourth-generation industrial business to a strategic acquirer.</p><div class="tag">Transactional · 2024</div></div>
+      <div class="res rv"><strong>$8.9M</strong><p>Confidential settlement of a shareholder oppression claim, resolved in mediation within nine months of filing.</p><div class="tag">Mediated · 2021</div></div>
+      <div class="res rv"><strong>Permit granted</strong><p>Zoning appeal reversed, clearing a 240-unit mixed-use development after a four-year municipal impasse.</p><div class="tag">Land Court · 2025</div></div>
+      <div class="res rv"><strong>$0</strong><p>Defence verdict for an employer in a multi-plaintiff discrimination suit seeking $14M in aggregate damages.</p><div class="tag">Federal District · 2024</div></div>
+    </div>
+    <p class="disclaim">Prior results do not guarantee a similar outcome. Each matter is decided on its own facts and law.</p>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section>
+  <div class="wrap pull rv">
+    <span class="quotemark">“</span>
+    <blockquote>They told us, in the first meeting, that the case we wanted to bring was not worth bringing. Three years later they tried the one that was — and won it.</blockquote>
+    <cite>General Counsel · Regional Medical Group · Client since 2016</cite>
+  </div>
+</section>
+
+<!-- CONSULT -->
+<section class="consult" id="consult">
+  <div class="wrap consult-grid">
+    <div class="rv">
+      <div class="kicker">Contact</div>
+      <h2>Request a consultation.</h2>
+      <div class="rule"></div>
+      <p class="lede">Initial consultations are complimentary and confidential. We will tell you within one meeting whether we are the right firm for your matter.</p>
+      <div class="office">
+        <h4>Boston</h4>
+        <p>60 Devonshire Street, Suite 1400, Boston, MA 02109<br>+1 (555) 018-8400</p>
+      </div>
+      <div class="office">
+        <h4>Providence</h4>
+        <p>1 Waterplace Park, Providence, RI 02903<br>+1 (555) 018-8420</p>
+      </div>
+      <div class="office">
+        <h4>Hartford</h4>
+        <p>280 Trumbull Street, Hartford, CT 06103<br>+1 (555) 018-8440</p>
+      </div>
+    </div>
+
+    <form id="cf" novalidate>
+      <div class="sent" id="sent">Your enquiry has been received. An attorney will respond within one business day.</div>
+      <div class="pair">
+        <div><label for="nm">Full name</label><input id="nm" required placeholder="Eleanor Hartley"></div>
+        <div><label for="org">Company / organisation</label><input id="org" placeholder="Optional"></div>
+      </div>
+      <div class="pair">
+        <div><label for="em">Email</label><input id="em" type="email" required placeholder="e.hartley@example.com"></div>
+        <div><label for="ph">Telephone</label><input id="ph" type="tel" placeholder="+1 (555) 000-0000"></div>
+      </div>
+      <div>
+        <label for="ar">Area of law</label>
+        <select id="ar">
+          <option>Commercial litigation</option>
+          <option>Corporate &amp; transactional</option>
+          <option>Employment law</option>
+          <option>Private client &amp; estates</option>
+          <option>Real estate</option>
+          <option>Appellate practice</option>
+          <option>Not sure — please advise</option>
+        </select>
+      </div>
+      <div><label for="ms">Brief description of your matter</label><textarea id="ms" placeholder="Please do not include confidential details in this first message."></textarea></div>
+      <p class="privacy">Submitting this form does not create an attorney–client relationship. Please do not send confidential or time-sensitive information until such a relationship has been established in writing.</p>
+      <div><button type="submit" class="btn btn-solid">Submit enquiry</button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="wordmark">
+          <svg class="crest" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+            <path d="M17 1l15 6v13c0 10-6.5 16.5-15 19C8.5 36.5 2 30 2 20V7l15-6Z" stroke="#c4a463" stroke-width="1.4"/>
+            <path d="M17 9v18M10 15h14M11.5 15l-3 6h6l-3-6ZM22.5 15l-3 6h6l-3-6Z" stroke="#c4a463" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <span><span class="name">Whitcombe &amp; Ross</span><span class="sub">Attorneys at Law</span></span>
+        </div>
+        <p>A New England litigation and corporate practice serving businesses, institutions and private clients since 1962.</p>
+      </div>
+      <div><h4>Practice</h4><ul><li><a href="#practice">Litigation</a></li><li><a href="#practice">Corporate</a></li><li><a href="#practice">Employment</a></li><li><a href="#practice">Estates</a></li></ul></div>
+      <div><h4>Firm</h4><ul><li><a href="#firm">About</a></li><li><a href="#attorneys">Attorneys</a></li><li><a href="#results">Results</a></li><li><a href="#consult">Careers</a></li></ul></div>
+      <div><h4>Offices</h4><ul><li><a href="#consult">Boston</a></li><li><a href="#consult">Providence</a></li><li><a href="#consult">Hartford</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Whitcombe &amp; Ross LLP. A demonstration template.</span>
+      <span>Attorney advertising · Privacy policy · Terms of use</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var hdr=document.getElementById('hdr');
+addEventListener('scroll',function(){hdr.classList.toggle('stuck',scrollY>60);},{passive:true});
+
+var b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open');});
+
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -50px'});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el);});
+
+document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.reportValidity();return;}
+  var s=document.getElementById('sent');
+  s.style.display='block';this.reset();
+  s.scrollIntoView({block:'center',behavior:'smooth'});
+});
+</script>
+</body>
+</html>

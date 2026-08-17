@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline Dental — Gentle, modern dentistry</title>
+<meta name="description" content="Northline Dental is a modern family and cosmetic dental practice. Same-week appointments, transparent pricing, and a calm, unhurried experience.">
+<style>
+:root{
+  --ink:#0f2028;
+  --ink-soft:#4a6470;
+  --line:#e4ecef;
+  --bg:#ffffff;
+  --bg-alt:#f4f9fa;
+  --teal:#0e8f8f;
+  --teal-dk:#0a6d6d;
+  --sand:#f2e6d8;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(15,32,40,.04), 0 12px 32px -12px rgba(15,32,40,.14);
+  --shadow-lg:0 2px 4px rgba(15,32,40,.04), 0 32px 64px -24px rgba(15,32,40,.22);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 3rem);margin-inline:auto}
+
+/* ---------- typography ---------- */
+h1,h2,h3{line-height:1.15;letter-spacing:-.025em;font-weight:640}
+h1{font-size:clamp(2.4rem,5.4vw,4rem)}
+h2{font-size:clamp(1.9rem,3.4vw,2.75rem)}
+h3{font-size:1.1rem;letter-spacing:-.01em}
+.eyebrow{
+  font-size:.75rem;font-weight:660;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.9rem;
+}
+.lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--ink-soft);max-width:56ch}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.85rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px -8px rgba(14,143,143,.7)}
+.btn-primary:hover{background:var(--teal-dk);transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(14,143,143,.75)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s, box-shadow .3s;
+}
+header.stuck{border-color:var(--line);box-shadow:0 4px 24px -18px rgba(15,32,40,.5)}
+nav{display:flex;align-items:center;gap:2rem;height:74px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:680;letter-spacing:-.03em;font-size:1.12rem}
+.logo .mark{width:30px;height:30px;flex:0 0 auto}
+.nav-links{display:flex;gap:1.9rem;margin-left:auto;font-size:.94rem;font-weight:500}
+.nav-links a{color:var(--ink-soft);transition:color .18s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{display:flex;gap:.7rem}
+.burger{display:none;margin-left:auto;background:none;border:0;padding:.4rem;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;margin:4px 0;transition:.25s}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(3.5rem,7vw,6rem) 0 clamp(3rem,6vw,5rem);position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:auto auto 0 50%;translate:-50% 40%;
+  width:1100px;height:1100px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,143,143,.09),transparent 62%);z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--bg-alt);
+  border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem .4rem .5rem;
+  font-size:.83rem;font-weight:560;color:var(--ink-soft);margin-bottom:1.5rem;
+}
+.pill b{background:var(--teal);color:#fff;border-radius:999px;padding:.16rem .6rem;font-size:.72rem;font-weight:640;letter-spacing:.02em}
+.hero h1{margin-bottom:1.25rem}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero-actions{display:flex;gap:.8rem;margin:2rem 0 2.4rem;flex-wrap:wrap}
+.trust{display:flex;gap:2.2rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1px solid var(--line)}
+.trust div strong{display:block;font-size:1.5rem;letter-spacing:-.03em;line-height:1.2}
+.trust div span{font-size:.83rem;color:var(--ink-soft)}
+
+/* hero art */
+.hero-art{position:relative}
+.art-card{
+  border-radius:32px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:7px solid #fff;background:var(--bg-alt);
+}
+.art-card img{width:100%;aspect-ratio:4/3.1;object-fit:cover;display:block}
+.float{
+  position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:.8rem 1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.7rem;
+  font-size:.85rem;font-weight:560;
+}
+.float small{display:block;font-weight:450;color:var(--ink-soft);font-size:.76rem}
+.float-1{top:6%;left:-8%;animation:bob 5s ease-in-out infinite}
+.float-2{bottom:8%;right:-6%;animation:bob 5s ease-in-out infinite .8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:var(--sand)}
+
+/* ---------- logos strip ---------- */
+.strip{border-block:1px solid var(--line);padding:1.6rem 0;background:var(--bg-alt)}
+.strip-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.strip p{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.strip ul{display:flex;gap:2.2rem;list-style:none;flex-wrap:wrap;align-items:center}
+.strip li{font-weight:620;color:var(--ink);opacity:.42;letter-spacing:-.02em;font-size:1rem}
+
+/* ---------- sections ---------- */
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+.sec-head{max-width:60ch;margin-bottom:3rem}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{margin-bottom:.9rem}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.9rem;transition:.28s ease;position:relative;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d3e3e6}
+.card .ico{
+  width:46px;height:46px;border-radius:14px;background:var(--bg-alt);
+  display:grid;place-items:center;margin-bottom:1.15rem;border:1px solid var(--line);
+}
+.card h3{margin-bottom:.5rem}
+.card p{font-size:.94rem;color:var(--ink-soft)}
+.card .price{margin-top:1.1rem;font-size:.82rem;font-weight:600;color:var(--teal)}
+
+/* about split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.checks{list-style:none;display:grid;gap:.85rem;margin-top:1.8rem}
+.checks li{display:flex;gap:.75rem;align-items:flex-start;font-size:.97rem;color:var(--ink-soft)}
+.checks svg{flex:0 0 auto;margin-top:.28rem}
+.photo-stack{position:relative;aspect-ratio:4/3.4}
+.photo-stack .p{position:absolute;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);border:6px solid #fff}
+.photo-stack .p img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-stack .p1{inset:0 22% 20% 0}
+.photo-stack .p2{inset:34% 0 0 32%}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;counter-reset:s}
+.step{position:relative;padding-top:2.9rem}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;
+  background:var(--teal);color:#fff;display:grid;place-items:center;
+  font-weight:660;font-size:.92rem;
+}
+.step h3{margin-bottom:.45rem}
+.step p{font-size:.93rem;color:var(--ink-soft)}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.25rem}
+.quote{background:var(--bg-alt);border-radius:var(--radius);padding:1.9rem;border:1px solid var(--line)}
+.stars{display:flex;gap:.16rem;margin-bottom:1rem}
+.quote p{font-size:1rem;margin-bottom:1.3rem}
+.who{display:flex;align-items:center;gap:.75rem}
+.avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--sand)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.who b{display:block;font-size:.9rem;font-weight:620}
+.who span{font-size:.8rem;color:var(--ink-soft)}
+
+/* faq */
+.faq{max-width:760px;margin-inline:auto}
+details{border-bottom:1px solid var(--line);padding:1.25rem 0}
+summary{
+  cursor:pointer;font-weight:600;font-size:1.03rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--teal);transition:.25s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.85rem;color:var(--ink-soft);font-size:.96rem;max-width:64ch}
+
+/* cta */
+.cta-band{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(2.5rem,6vw,4.5rem);text-align:center;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(14,143,143,.4),transparent 65%)}
+.cta-band h2{margin-bottom:1rem;position:relative}
+.cta-band p{color:#a9c3cc;max-width:50ch;margin:0 auto 2rem;position:relative}
+.cta-band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5)}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,4rem)}
+.info-list{list-style:none;display:grid;gap:1.5rem;margin-top:2rem}
+.info-list li{display:flex;gap:1rem;align-items:flex-start}
+.info-list b{display:block;font-size:.94rem;margin-bottom:.15rem}
+.info-list span{font-size:.93rem;color:var(--ink-soft)}
+form{background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem);display:grid;gap:1.05rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem}
+label{font-size:.85rem;font-weight:600;display:block;margin-bottom:.4rem}
+input,select,textarea{
+  width:100%;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;
+  font:inherit;font-size:.94rem;background:#fff;color:var(--ink);transition:.2s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,143,143,.12)}
+textarea{resize:vertical;min-height:104px}
+.form-note{font-size:.8rem;color:var(--ink-soft);text-align:center}
+.sent{background:#e6f6f2;border:1px solid #b6e3d8;color:#0a6d55;border-radius:12px;padding:.85rem 1rem;font-size:.9rem;display:none}
+
+/* footer */
+footer{background:var(--bg-alt);border-top:1px solid var(--line);padding:3.5rem 0 2rem;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+.foot-grid p{color:var(--ink-soft);font-size:.9rem;margin-top:.9rem;max-width:34ch}
+.foot-grid h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem;color:var(--ink)}
+.foot-grid ul{list-style:none;display:grid;gap:.6rem}
+.foot-grid a{color:var(--ink-soft);transition:color .18s}
+.foot-grid a:hover{color:var(--teal)}
+.foot-bot{border-top:1px solid var(--line);padding-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--ink-soft);font-size:.83rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:940px){
+  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:480px;margin-inline:auto}
+  .float-1{left:-2%}.float-2{right:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-cta .btn-ghost{display:none}
+}
+@media (max-width:640px){
+  .burger{display:block}
+  .nav-cta{display:none}
+  .nav-links.open{
+    display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;
+    background:#fff;border-bottom:1px solid var(--line);padding:1.2rem 1.5rem;gap:1rem;
+  }
+  .row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:2rem}
+  .photo-stack{aspect-ratio:4/3.8}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">
+        <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0e8f8f"/>
+          <path d="M16 8c-2.2-1.6-5-1.5-6.4.6-1.3 2-.8 4.9.3 8 .8 2.3 1.4 4.4 2.6 4.4 1 0 1.3-1.3 1.6-2.6.3-1.2.6-2 1.9-2s1.6.8 1.9 2c.3 1.3.6 2.6 1.6 2.6 1.2 0 1.8-2.1 2.6-4.4 1.1-3.1 1.6-6-.3-8C20.4 6.4 18.2 6.4 16 8Z" fill="#fff"/>
+        </svg>
+        Northline Dental
+      </a>
+      <ul class="nav-links" id="navlinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">Our practice</a></li>
+        <li><a href="#visit">Your visit</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:+15550142200" class="btn btn-ghost">(555) 014-2200</a>
+        <a href="#contact" class="btn btn-primary">Book a visit</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><b>New</b> Same-week appointments available</div>
+      <h1>Dentistry that feels <em>calm</em>, not clinical.</h1>
+      <p class="lede">A modern family practice in Riverside Park. Unhurried appointments, honest pricing published up front, and a team that explains everything before it happens.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book an appointment
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#services" class="btn btn-ghost">See services &amp; pricing</a>
+      </div>
+      <div class="trust">
+        <div><strong>4.9★</strong><span>612 patient reviews</span></div>
+        <div><strong>18 yrs</strong><span>Serving Riverside</span></div>
+        <div><strong>Sat.</strong><span>Weekend hours</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-card">
+        <img src="assets/hero.jpg" width="1300" height="975"
+             alt="A dentist sitting and talking with a patient in a bright, modern treatment room">
+      </div>
+      <div class="float float-1">
+        <div class="dot">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="#0a6d6d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>No surprise bills<small>Pricing before treatment</small></div>
+      </div>
+      <div class="float float-2">
+        <div class="dot" style="background:#dcf0f0">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#0a6d6d" stroke-width="2"/><path d="M8 5v3.2l2 1.4" stroke="#0a6d6d" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>Avg. wait: 4 min<small>We run on time</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <p>Insurance accepted</p>
+    <ul>
+      <li>Delta Dental</li><li>Cigna</li><li>MetLife</li><li>Aetna</li><li>Guardian</li><li>United</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">What we do</div>
+      <h2>Everything your family needs, under one roof.</h2>
+      <p class="lede">From six-month cleanings to full smile makeovers — no referrals across town, no repeating your history to a new office.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5c-2.6-2-6-1.8-7.5.7-1.5 2.4-.9 5.8.4 9.4.9 2.7 1.6 5.2 3 5.2 1.2 0 1.6-1.6 1.9-3.1.3-1.4.7-2.4 2.2-2.4s1.9 1 2.2 2.4c.3 1.5.7 3.1 1.9 3.1 1.4 0 2.1-2.5 3-5.2 1.3-3.6 1.9-7 .4-9.4C18 3.2 14.6 3 12 5Z" stroke="#0e8f8f" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Preventive &amp; hygiene</h3>
+        <p>Cleanings, exams, digital X-rays, sealants and fluoride. The visits that keep the expensive ones from happening.</p>
+        <div class="price">From $95 · covered by most plans</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 14l7-9 7 9-7 5-7-5Z" stroke="#0e8f8f" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 13h6" stroke="#0e8f8f" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Cosmetic dentistry</h3>
+        <p>Porcelain veneers, bonding, and professional whitening — planned with a digital preview so you see it first.</p>
+        <div class="price">Consultation is free</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" stroke="#0e8f8f" stroke-width="1.7"/><path d="M9 12h6M12 9v6" stroke="#0e8f8f" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Restorative care</h3>
+        <p>Tooth-coloured fillings, crowns, bridges and implants. Same-day crowns milled in our on-site lab.</p>
+        <div class="price">Same-day crowns available</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 9a7 7 0 0 1 14 0v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z" stroke="#0e8f8f" stroke-width="1.7"/><path d="M9 12h6" stroke="#0e8f8f" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Clear aligners</h3>
+        <p>Discreet alignment for adults and teens, with scans instead of putty impressions and check-ins by video.</p>
+        <div class="price">Payment plans from $89/mo</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7C19 15.6 12 20 12 20Z" stroke="#0e8f8f" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Children's dentistry</h3>
+        <p>Gentle first visits, a treasure chest, and hygienists who are genuinely good with anxious little humans.</p>
+        <div class="price">Under 4s seen free</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#0e8f8f" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Emergency care</h3>
+        <p>Chipped tooth, lost crown, sudden pain? Call before 10am and we will see you the same day.</p>
+        <div class="price">Same-day slots held daily</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg-alt);border-block:1px solid var(--line)">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Our practice</div>
+      <h2>A small team that actually remembers you.</h2>
+      <p class="lede" style="margin-top:1rem">Northline was opened in 2007 by Dr. Amara Boyd on a simple idea: give people longer appointments and fewer of them. Two decades later the same four clinicians are still here — so is most of the front desk.</p>
+      <ul class="checks">
+        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#0e8f8f"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>You see the same dentist every visit — not whoever is on rotation.</li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#0e8f8f"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Written treatment plans with costs, before anything begins.</li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#0e8f8f"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Sedation options for patients with genuine dental anxiety.</li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#0e8f8f"/><path d="M5 9.3l2.6 2.6L13 6.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Free parking, step-free access, and a quiet waiting room.</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="margin-top:2rem">Meet the team</a>
+    </div>
+    <div class="photo-stack rv">
+      <div class="p p1">
+        <img src="assets/room-1.jpg" width="900" height="700" loading="lazy"
+             alt="A Northline treatment room with dental chair, monitor and equipment">
+      </div>
+      <div class="p p2">
+        <img src="assets/room-2.jpg" width="900" height="700" loading="lazy"
+             alt="A second treatment room at Northline, with daylight and step-free access">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUR VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Your visit</div>
+      <h2>Four steps, no mystery.</h2>
+      <p class="lede" style="margin-inline:auto">We tell you what is happening before it happens — including what it costs.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Book online</h3><p>Pick a time that suits you in about ninety seconds. We confirm by text within the hour.</p></div>
+      <div class="step rv"><h3>Full assessment</h3><p>A 45-minute first visit: exam, digital X-rays, gum health check and an intraoral scan you get to see.</p></div>
+      <div class="step rv"><h3>Your plan &amp; price</h3><p>A written plan with options, insurance estimate, and total cost. Take it home and think about it.</p></div>
+      <div class="step rv"><h3>Treatment &amp; upkeep</h3><p>We do the work at your pace, then set a recall rhythm that actually fits your life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:var(--bg-alt);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Patient reviews</div>
+      <h2>612 reviews, 4.9 average.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote rv">
+        <div class="stars">★★★★★</div>
+        <p>“I avoided dentists for eleven years. Dr. Boyd talked me through every single step and never once made me feel judged about it. I have been back three times since.”</p>
+        <div class="who"><div class="avatar"><img src="assets/avatar-1.jpg" width="160" height="160" loading="lazy" alt="Marisol R."></div><div><b>Marisol R.</b><span>Patient since 2022</span></div></div>
+      </div>
+      <div class="quote rv">
+        <div class="stars">★★★★★</div>
+        <p>“They quoted $1,840 for the crown work and the final bill was $1,840. After my last practice, that alone is worth switching for.”</p>
+        <div class="who"><div class="avatar"><img src="assets/avatar-2.jpg" width="160" height="160" loading="lazy" alt="Dev K."></div><div><b>Dev K.</b><span>Patient since 2019</span></div></div>
+      </div>
+      <div class="quote rv">
+        <div class="stars">★★★★★</div>
+        <p>“My seven-year-old asks when she can go back to the dentist. I genuinely did not think that sentence was possible.”</p>
+        <div class="who"><div class="avatar"><img src="assets/avatar-3.jpg" width="160" height="160" loading="lazy" alt="Joanne T."></div><div><b>Joanne T.</b><span>Patient since 2021</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you book.</h2>
+    </div>
+    <div class="faq">
+      <details class="rv" open><summary>Do you take my insurance?</summary><p>We are in-network with Delta Dental, Cigna, MetLife, Aetna, Guardian and United Healthcare, and we file claims for out-of-network plans on your behalf. Bring your card to the first visit and we will verify your benefits before treatment starts.</p></details>
+      <details class="rv"><summary>What if I do not have insurance?</summary><p>Our membership plan is $29 a month and covers two cleanings, two exams, annual X-rays and 15% off any other treatment. No deductibles, no annual maximum, no claim forms.</p></details>
+      <details class="rv"><summary>I am genuinely anxious about dental work.</summary><p>Tell us when you book and we will schedule extra time. We offer nitrous oxide and oral sedation, noise-cancelling headphones, and a hand-signal agreement so you can pause at any moment. Many of our long-term patients started exactly here.</p></details>
+      <details class="rv"><summary>How quickly can I be seen?</summary><p>New patient exams are usually available within the same week. We hold emergency slots every weekday — call before 10am and we will fit you in that day.</p></details>
+      <details class="rv"><summary>Do you see children?</summary><p>Yes, from their first tooth onward. Children under four are seen free, and we are happy to do a no-treatment "meet the chair" visit first.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <h2>Your next cleaning is overdue, isn't it?</h2>
+      <p>Book in ninety seconds. We will confirm by text and send a reminder the day before — no phone tag required.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-primary">Book an appointment</a>
+        <a href="tel:+15550142200" class="btn btn-ghost">Call (555) 014-2200</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg-alt);border-top:1px solid var(--line)">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <div class="eyebrow">Visit us</div>
+      <h2>Riverside Park, on Northline Ave.</h2>
+      <p class="lede" style="margin-top:1rem">Free patient parking behind the building, step-free entrance, and the 14 bus stops directly outside.</p>
+      <ul class="info-list">
+        <li>
+          <div class="dot"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 14s5-3.6 5-7A5 5 0 0 0 3 7c0 3.4 5 7 5 7Z" stroke="#0a6d6d" stroke-width="1.6"/><circle cx="8" cy="7" r="1.8" stroke="#0a6d6d" stroke-width="1.6"/></svg></div>
+          <div><b>Address</b><span>418 Northline Avenue, Riverside Park, CA 90210</span></div>
+        </li>
+        <li>
+          <div class="dot"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 4.5c0 5 3.5 8.5 8.5 8.5.9 0 1.5-.7 1.5-1.5v-1l-3-1.2-1.2 1.4a8.6 8.6 0 0 1-3.5-3.5L6.7 6 5.5 3h-1C3.7 3 3 3.6 3 4.5Z" stroke="#0a6d6d" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <div><b>Phone</b><span>(555) 014-2200 · hello@northlinedental.example</span></div>
+        </li>
+        <li>
+          <div class="dot"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#0a6d6d" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.5" stroke="#0a6d6d" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div><b>Opening hours</b><span>Mon–Thu 8am–6pm · Fri 8am–4pm · Sat 9am–2pm · Sun closed</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <form id="bookform" class="rv" novalidate>
+      <div class="sent" id="sent">Thanks — we have your request. Our front desk will text you a confirmation within one business hour.</div>
+      <div class="row">
+        <div><label for="fn">First name</label><input id="fn" name="fn" required placeholder="Jamie"></div>
+        <div><label for="ln">Last name</label><input id="ln" name="ln" required placeholder="Alvarez"></div>
+      </div>
+      <div class="row">
+        <div><label for="em">Email</label><input id="em" type="email" name="em" required placeholder="jamie@example.com"></div>
+        <div><label for="ph">Phone</label><input id="ph" type="tel" name="ph" placeholder="(555) 000-0000"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="svc">Reason for visit</label>
+          <select id="svc" name="svc">
+            <option>New patient exam &amp; clean</option>
+            <option>Routine check-up</option>
+            <option>Cosmetic consultation</option>
+            <option>Clear aligners</option>
+            <option>Something hurts — urgent</option>
+          </select>
+        </div>
+        <div><label for="dt">Preferred date</label><input id="dt" type="date" name="dt"></div>
+      </div>
+      <div><label for="msg">Anything we should know?</label><textarea id="msg" name="msg" placeholder="Nervous patient, previous work, insurance provider…"></textarea></div>
+      <button type="submit" class="btn btn-primary" style="justify-content:center">Request my appointment</button>
+      <p class="form-note">We reply within one business hour. Your details are never shared.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo">
+          <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0e8f8f"/>
+            <path d="M16 8c-2.2-1.6-5-1.5-6.4.6-1.3 2-.8 4.9.3 8 .8 2.3 1.4 4.4 2.6 4.4 1 0 1.3-1.3 1.6-2.6.3-1.2.6-2 1.9-2s1.6.8 1.9 2c.3 1.3.6 2.6 1.6 2.6 1.2 0 1.8-2.1 2.6-4.4 1.1-3.1 1.6-6-.3-8C20.4 6.4 18.2 6.4 16 8Z" fill="#fff"/>
+          </svg>
+          Northline Dental
+        </a>
+        <p>Gentle family and cosmetic dentistry in Riverside Park since 2007.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#services">Hygiene</a></li><li><a href="#services">Cosmetic</a></li><li><a href="#services">Implants</a></li><li><a href="#services">Aligners</a></li></ul></div>
+      <div><h4>Practice</h4><ul><li><a href="#about">About us</a></li><li><a href="#visit">Your visit</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15550142200">(555) 014-2200</a></li><li><a href="#contact">Book online</a></li><li><a href="#contact">418 Northline Ave</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Northline Dental. A demonstration template.</span>
+      <span>Privacy · Accessibility · Patient rights</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// sticky header shadow
+var hdr = document.getElementById('hdr');
+addEventListener('scroll', function(){ hdr.classList.toggle('stuck', scrollY > 8); }, {passive:true});
+
+// mobile menu
+var burger = document.getElementById('burger'), links = document.getElementById('navlinks');
+burger.addEventListener('click', function(){
+  var open = links.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', function(e){ if(e.target.tagName === 'A') links.classList.remove('open'); });
+
+// scroll reveal
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(function(el, i){
+  el.style.transitionDelay = (i % 4) * 70 + 'ms';
+  io.observe(el);
+});
+
+// demo form
+document.getElementById('bookform').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  document.getElementById('sent').style.display = 'block';
+  this.reset();
+  document.getElementById('sent').scrollIntoView({block:'center', behavior:'smooth'});
+});
+</script>
+</body>
+</html>

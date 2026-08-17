@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardinal Roasters — Small-batch coffee, roasted Tuesdays</title>
+<meta name="description" content="Cardinal Roasters is a small-batch coffee roastery and café. Single origin, roasted every Tuesday, shipped Wednesday. Wholesale and subscriptions available.">
+<style>
+:root{
+  --black:#151210;
+  --cream:#f7f0e4;
+  --cream-2:#efe4d2;
+  --red:#c8452f;
+  --mustard:#e8b23c;
+  --green:#2f6b4f;
+  --blue:#3b5ea8;
+  --brd:3px solid var(--black);
+  --pop:6px 6px 0 var(--black);
+  --pop-lg:10px 10px 0 var(--black);
+  --font:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body-font:"Courier New",Courier,ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);color:var(--black);
+  font-family:var(--body-font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+svg{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+/* ---------- type ---------- */
+h1,h2,h3,.disp{font-family:var(--font);text-transform:uppercase;line-height:.94;letter-spacing:-.02em;font-weight:900}
+h1{font-size:clamp(3rem,9vw,7rem)}
+h2{font-size:clamp(2.2rem,5.5vw,4rem)}
+h3{font-size:1.35rem;line-height:1.05}
+.tag{
+  display:inline-block;font-family:var(--font);font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;background:var(--black);color:var(--cream);
+  padding:.42rem .85rem;
+}
+.tag.red{background:var(--red)}
+.tag.mustard{background:var(--mustard);color:var(--black)}
+.tag.green{background:var(--green)}
+.tag.blue{background:var(--blue)}
+p{max-width:62ch}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block;font-family:var(--font);font-size:.92rem;letter-spacing:.02em;
+  text-transform:uppercase;padding:1rem 1.9rem;border:var(--brd);background:var(--cream);
+  color:var(--black);box-shadow:var(--pop);cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--black)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--black)}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-mustard{background:var(--mustard)}
+.btn-black{background:var(--black);color:var(--cream)}
+
+/* ---------- header ---------- */
+.ticker{
+  background:var(--black);color:var(--cream);border-bottom:var(--brd);
+  overflow:hidden;white-space:nowrap;padding:.55rem 0;
+}
+.ticker-track{display:inline-block;animation:slide 26s linear infinite;font-family:var(--font);font-size:.78rem;letter-spacing:.12em}
+.ticker-track span{padding:0 1.4rem}
+.ticker-track span::after{content:"★";padding-left:1.4rem;color:var(--mustard)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:70;background:var(--cream);border-bottom:var(--brd)}
+nav{display:flex;align-items:center;gap:2rem;height:78px}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--font);font-size:1.3rem;text-transform:uppercase;letter-spacing:-.02em}
+.logo svg{width:38px;height:38px;flex:0 0 auto}
+.menu{display:flex;gap:1.8rem;margin-left:auto;list-style:none;font-family:var(--font);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.menu a{padding:.2rem 0;border-bottom:3px solid transparent;transition:.15s}
+.menu a:hover{border-color:var(--red);color:var(--red)}
+.cart{border:var(--brd);padding:.5rem .95rem;font-family:var(--font);font-size:.8rem;text-transform:uppercase;background:var(--mustard);box-shadow:4px 4px 0 var(--black);transition:.12s}
+.cart:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black)}
+.burger{display:none;margin-left:auto;background:var(--black);border:0;padding:.6rem;cursor:pointer}
+.burger span{display:block;width:22px;height:3px;background:var(--cream);margin:4px 0}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(3rem,6vw,5.5rem) 0 clamp(3rem,6vw,5rem);position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{margin:1.2rem 0}
+.hero h1 span{
+  display:inline-block;background:var(--red);color:var(--cream);
+  padding:0 .3em;transform:rotate(-1.6deg);box-shadow:var(--pop);
+}
+.hero p{font-size:1.05rem;line-height:1.7;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.badge{
+  position:absolute;width:130px;height:130px;border-radius:50%;border:var(--brd);
+  background:var(--mustard);display:grid;place-items:center;text-align:center;
+  font-family:var(--font);font-size:.78rem;text-transform:uppercase;line-height:1.2;
+  transform:rotate(-13deg);box-shadow:var(--pop);z-index:5;
+}
+.hero-art{position:relative}
+.bagbox{border:var(--brd);background:var(--cream-2);padding:2rem;box-shadow:var(--pop-lg)}
+.photobox{border:var(--brd);background:var(--cream-2);box-shadow:var(--pop-lg);overflow:hidden}
+.photobox img{width:100%;display:block;object-fit:cover}
+.hero-art .photobox img{aspect-ratio:9/10}
+.cafe-photo img{aspect-ratio:9/8}
+.band-photo{border-block:var(--brd);overflow:hidden}
+.band-photo img{width:100%;aspect-ratio:12/4.2;object-fit:cover;display:block}
+.badge-hero{top:-22px;right:-18px}
+
+/* strip of facts */
+.facts{border-block:var(--brd);background:var(--green);color:var(--cream)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:1.9rem 1.2rem;border-left:var(--brd);text-align:center}
+.facts div:first-child{border-left:0}
+.facts strong{display:block;font-family:var(--font);font-size:2rem;line-height:1;margin-bottom:.4rem}
+.facts span{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
+
+/* ---------- sections ---------- */
+section{padding:clamp(3.5rem,7vw,6rem) 0}
+.sec-head{margin-bottom:3rem;max-width:70ch}
+.sec-head h2{margin:.9rem 0 1rem}
+.sec-head p{font-size:1.02rem}
+
+/* coffee grid */
+.beans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.bean{border:var(--brd);background:var(--cream);box-shadow:var(--pop);display:flex;flex-direction:column;transition:transform .14s, box-shadow .14s}
+.bean:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--black)}
+.bean .top{border-bottom:var(--brd);position:relative;overflow:hidden}
+.bean .top img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s ease}
+.bean:hover .top img{transform:scale(1.05)}
+.bean .body{padding:1.6rem;flex:1;display:flex;flex-direction:column}
+.bean h3{margin-bottom:.5rem}
+.bean .origin{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;font-weight:700}
+.bean .notes{font-size:.93rem;margin-bottom:1.2rem;flex:1}
+.meter{display:flex;gap:.3rem;margin-bottom:1.2rem;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.meter i{width:16px;height:16px;border:2px solid var(--black);display:inline-block;background:var(--cream)}
+.meter i.on{background:var(--black)}
+.buyrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:var(--brd);padding-top:1.2rem;margin-top:auto}
+.price{font-family:var(--font);font-size:1.6rem}
+.price small{font-size:.7rem;display:block;letter-spacing:.08em}
+.btn-sm{padding:.7rem 1.2rem;font-size:.8rem;box-shadow:4px 4px 0 var(--black)}
+.btn-sm:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black)}
+.sold{position:absolute;top:.9rem;right:.9rem;transform:rotate(6deg)}
+
+/* process */
+.process{background:var(--black);color:var(--cream);border-block:var(--brd)}
+.process h2{color:var(--cream)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.pstep{border:3px solid var(--cream);padding:1.7rem;background:var(--black);position:relative}
+.pstep .n{font-family:var(--font);font-size:3rem;line-height:.8;color:var(--mustard);margin-bottom:.9rem}
+.pstep h3{margin-bottom:.6rem;font-size:1.15rem}
+.pstep p{font-size:.9rem;opacity:.86}
+
+/* subscription */
+.sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;align-items:start}
+.plan{border:var(--brd);background:var(--cream);padding:2rem;box-shadow:var(--pop)}
+.plan.feat{background:var(--mustard);box-shadow:var(--pop-lg);position:relative}
+.plan.feat::before{
+  content:"MOST POPULAR";position:absolute;top:-16px;left:50%;translate:-50% 0;
+  background:var(--red);color:var(--cream);font-family:var(--font);font-size:.7rem;
+  letter-spacing:.1em;padding:.35rem .9rem;border:var(--brd);white-space:nowrap;
+}
+.plan .amt{font-family:var(--font);font-size:3rem;line-height:1;margin:.8rem 0 .3rem}
+.plan .per{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.5rem}
+.plan ul{list-style:none;display:grid;gap:.75rem;margin-bottom:1.8rem;font-size:.93rem}
+.plan li{display:flex;gap:.6rem}
+.plan li::before{content:"→";font-family:var(--font)}
+.plan .btn{width:100%;text-align:center}
+
+/* cafe / visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hours{border:var(--brd);background:var(--cream);box-shadow:var(--pop);margin-top:2rem}
+.hours div{display:flex;justify-content:space-between;padding:.85rem 1.3rem;border-bottom:2px solid var(--black);font-size:.94rem}
+.hours div:last-child{border-bottom:0}
+.hours div b{font-family:var(--font);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.hours .closed{color:var(--red)}
+
+/* wholesale band */
+.whole{background:var(--red);color:var(--cream);border-block:var(--brd);text-align:center}
+.whole h2{color:var(--cream);margin-bottom:1.2rem}
+.whole p{margin:0 auto 2rem;font-size:1.05rem}
+
+/* signup */
+.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+form{border:var(--brd);background:var(--cream-2);padding:2rem;box-shadow:var(--pop-lg);display:grid;gap:1.2rem}
+label{font-family:var(--font);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.45rem}
+input,select,textarea{
+  width:100%;padding:.85rem;border:var(--brd);background:var(--cream);
+  font-family:var(--body-font);font-size:.95rem;color:var(--black);
+}
+input:focus,select:focus,textarea:focus{outline:none;background:#fff;box-shadow:4px 4px 0 var(--black)}
+textarea{resize:vertical;min-height:100px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.sent{display:none;border:var(--brd);background:var(--green);color:var(--cream);padding:.9rem 1.1rem;font-family:var(--font);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.note{font-size:.8rem}
+
+/* footer */
+footer{background:var(--black);color:var(--cream);border-top:var(--brd);padding:3.5rem 0 1.8rem}
+.foot{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.8rem;border-bottom:3px solid var(--cream)}
+.foot .logo{color:var(--cream)}
+.foot p{font-size:.9rem;margin-top:1rem;opacity:.82}
+.foot h4{font-family:var(--font);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mustard);margin-bottom:1.1rem}
+.foot ul{list-style:none;display:grid;gap:.6rem;font-size:.92rem}
+.foot a:hover{color:var(--mustard)}
+.foot-bot{padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;opacity:.7}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.visit-grid,.signup-grid{grid-template-columns:1fr}
+  .hero-art{max-width:440px;margin-inline:auto;order:-1}
+  .beans,.sub-grid{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0}
+  .facts div:nth-child(-n+2){border-bottom:var(--brd)}
+  .foot{grid-template-columns:1fr 1fr}
+  .menu,.cart{display:none}
+  .burger{display:block}
+  .menu.open{
+    display:grid;position:absolute;top:100%;left:0;right:0;background:var(--cream);
+    border-bottom:var(--brd);padding:1.4rem;gap:1.1rem;
+  }
+}
+@media (max-width:620px){
+  .beans,.sub-grid,.pgrid,.foot,.pair{grid-template-columns:1fr}
+  .facts .wrap{grid-template-columns:1fr}
+  .facts div{border-left:0;border-bottom:var(--brd)}
+  .badge{width:100px;height:100px;font-size:.66rem}
+  .badge-hero{top:-14px;right:-6px}
+  .plan.feat{box-shadow:var(--pop)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-track" id="tick">
+    <span>Roasted every Tuesday</span><span>Free shipping over $45</span><span>Ethiopia Guji just landed</span><span>Café open 7am daily</span><span>Wholesale enquiries welcome</span>
+    <span>Roasted every Tuesday</span><span>Free shipping over $45</span><span>Ethiopia Guji just landed</span><span>Café open 7am daily</span><span>Wholesale enquiries welcome</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" fill="#c8452f" stroke="#151210" stroke-width="3"/>
+          <path d="M20 9c5 0 9 4.5 9 11s-4 11-9 11-9-4.5-9-11 4-11 9-11Z" fill="#f7f0e4" stroke="#151210" stroke-width="2.5"/>
+          <path d="M20 10c-2.4 3-2.4 17 0 20" stroke="#151210" stroke-width="2.5"/>
+        </svg>
+        Cardinal
+      </a>
+      <ul class="menu" id="menu">
+        <li><a href="#coffee">Coffee</a></li>
+        <li><a href="#process">Roasting</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+        <li><a href="#cafe">Café</a></li>
+        <li><a href="#wholesale">Wholesale</a></li>
+      </ul>
+      <a href="#coffee" class="cart">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag red">Small batch · Est. 2014</span>
+      <h1>Roasted <span>Tuesday</span><br>at your door<br>Thursday.</h1>
+      <p>We roast fifteen kilos at a time on a 1974 Probat, on one day a week, and ship it the next morning. No warehouse. No sitting on a shelf turning stale. Just coffee that still smells like something.</p>
+      <div class="hero-actions">
+        <a href="#coffee" class="btn btn-red">Shop the coffee</a>
+        <a href="#subscribe" class="btn">Start a subscription</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="badge badge-hero">Free<br>shipping<br>over $45</div>
+      <div class="photobox">
+        <img src="assets/hero.jpg" width="900" height="1000"
+             alt="Coffee beans tumbling in the cooling tray of the Probat roaster">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div><strong>15kg</strong><span>Per batch, max</span></div>
+    <div><strong>1×</strong><span>Roast day a week</span></div>
+    <div><strong>9</strong><span>Producer partners</span></div>
+    <div><strong>2014</strong><span>Since day one</span></div>
+  </div>
+</div>
+
+<!-- COFFEE -->
+<section id="coffee">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag mustard">This week's roast</span>
+      <h2>Four coffees.<br>That's the whole list.</h2>
+      <p>We would rather do four properly than twenty badly. Each one is bought direct, roasted to order, and stamped with the day it came out of the drum.</p>
+    </div>
+    <div class="beans">
+      <article class="bean rv">
+        <div class="top">
+          <span class="tag red sold">New</span>
+          <img src="assets/bean-guji.jpg" width="640" height="480" loading="lazy"
+               alt="Light-roasted Ethiopian Guji beans laid out on a grey surface">
+        </div>
+        <div class="body">
+          <h3>Guji Highland</h3>
+          <div class="origin">Ethiopia · Washed · 2050m</div>
+          <p class="notes">Jasmine, white peach, bergamot. Delicate and floral — the one we drink on the good mornings. Best as filter.</p>
+          <div class="meter">Roast <i class="on"></i><i></i><i></i><i></i><i></i> Light</div>
+          <div class="buyrow"><div class="price">$21<small>250g bag</small></div><a href="#subscribe" class="btn btn-sm btn-black">Add</a></div>
+        </div>
+      </article>
+
+      <article class="bean rv">
+        <div class="top">
+          <img src="assets/bean-serrana.jpg" width="640" height="480" loading="lazy"
+               alt="A hand lifting honey-processed Colombian beans from the cooling pan">
+        </div>
+        <div class="body">
+          <h3>La Serrana</h3>
+          <div class="origin">Colombia · Honey · 1750m</div>
+          <p class="notes">Red apple, brown sugar, cocoa nib. Forgiving and sweet — the bag we send to people who are new to this.</p>
+          <div class="meter">Roast <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i> Medium</div>
+          <div class="buyrow"><div class="price">$19<small>250g bag</small></div><a href="#subscribe" class="btn btn-sm btn-black">Add</a></div>
+        </div>
+      </article>
+
+      <article class="bean rv">
+        <div class="top">
+          <img src="assets/bean-nightshift.jpg" width="640" height="480" loading="lazy"
+               alt="Espresso pouring from a portafilter, the Nightshift blend">
+        </div>
+        <div class="body">
+          <h3>Nightshift</h3>
+          <div class="origin">Blend · Brazil &amp; Sumatra</div>
+          <p class="notes">Dark chocolate, molasses, toasted walnut. Built for espresso and for milk. This is what the café pulls all day.</p>
+          <div class="meter">Roast <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i> Dark</div>
+          <div class="buyrow"><div class="price">$18<small>250g bag</small></div><a href="#subscribe" class="btn btn-sm btn-black">Add</a></div>
+        </div>
+      </article>
+
+      <article class="bean rv">
+        <div class="top">
+          <span class="tag blue sold">Limited</span>
+          <img src="assets/bean-rosales.jpg" width="640" height="480" loading="lazy"
+               alt="Natural-process Costa Rican beans spread across the drying bed">
+        </div>
+        <div class="body">
+          <h3>Finca Rosales</h3>
+          <div class="origin">Costa Rica · Natural · 1600m</div>
+          <p class="notes">Strawberry, rum raisin, cane sugar. Loud, fruity and slightly ridiculous. 60 bags only, then it is gone.</p>
+          <div class="meter">Roast <i class="on"></i><i class="on"></i><i></i><i></i><i></i> Light-med</div>
+          <div class="buyrow"><div class="price">$26<small>250g bag</small></div><a href="#subscribe" class="btn btn-sm btn-black">Add</a></div>
+        </div>
+      </article>
+
+      <article class="bean rv">
+        <div class="top">
+          <img src="assets/bean-choice.jpg" width="640" height="480" loading="lazy"
+               alt="Three kraft bags of Cardinal Roasters coffee lined up on a shelf">
+        </div>
+        <div class="body">
+          <h3>Roaster's choice</h3>
+          <div class="origin">Whatever we are excited about</div>
+          <p class="notes">You get whichever bag Nadia decided was the best thing on the cupping table this week. Usually the expensive one.</p>
+          <div class="meter">Roast <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i> Varies</div>
+          <div class="buyrow"><div class="price">$20<small>250g bag</small></div><a href="#subscribe" class="btn btn-sm btn-black">Add</a></div>
+        </div>
+      </article>
+
+      <article class="bean rv">
+        <div class="top">
+          <img src="assets/gear.jpg" width="640" height="480" loading="lazy"
+               alt="A glass pour-over brewer steaming on the counter">
+        </div>
+        <div class="body">
+          <h3>Kit &amp; gear</h3>
+          <div class="origin">Brewers · Filters · Mugs</div>
+          <p class="notes">The three grinders and two brewers we actually use, plus a mug that does not tip over. No affiliate nonsense.</p>
+          <div class="meter">Stocked <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i> Always</div>
+          <div class="buyrow"><div class="price">$12+<small>Various</small></div><a href="#cafe" class="btn btn-sm btn-black">Browse</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag mustard">How it works</span>
+      <h2>Green to ground,<br>in four moves.</h2>
+      <p style="opacity:.85">No mystery, no marketing fog. Here is the entire operation.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pstep rv"><div class="n">01</div><h3>Bought direct</h3><p>We buy from nine farms and two co-ops we have visited. Prices paid are published on every bag — usually 2–3× the commodity rate.</p></div>
+      <div class="pstep rv"><div class="n">02</div><h3>Cupped &amp; profiled</h3><p>Every lot gets sampled on the table before we commit. Then Nadia builds a roast curve for it and writes it on the wall in chalk.</p></div>
+      <div class="pstep rv"><div class="n">03</div><h3>Roasted Tuesday</h3><p>15kg batches on a 1974 Probat that is louder than it should be. One day a week, so nothing waits around getting old.</p></div>
+      <div class="pstep rv"><div class="n">04</div><h3>Shipped Wednesday</h3><p>Bagged with a one-way valve and the roast date stamped by hand. Most orders land Thursday, still off-gassing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section id="subscribe">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag green">Subscriptions</span>
+      <h2>Never run out<br>again.</h2>
+      <p>Pick a size, pick a rhythm. Skip, pause or cancel from any email we send you — no phone call, no retention script.</p>
+    </div>
+    <div class="sub-grid">
+      <div class="plan rv">
+        <span class="tag">Solo</span>
+        <div class="amt">$19</div>
+        <div class="per">Per month · 250g</div>
+        <ul>
+          <li>One bag, monthly</li>
+          <li>Your pick or roaster's choice</li>
+          <li>Free shipping, always</li>
+          <li>Skip or pause any month</li>
+        </ul>
+        <a href="#join" class="btn">Choose Solo</a>
+      </div>
+      <div class="plan feat rv">
+        <span class="tag red">Household</span>
+        <div class="amt">$34</div>
+        <div class="per">Per month · 2 × 250g</div>
+        <ul>
+          <li>Two bags, monthly</li>
+          <li>Mix origins &amp; blends freely</li>
+          <li>Free shipping, always</li>
+          <li>First dibs on limited lots</li>
+          <li>10% off café &amp; gear</li>
+        </ul>
+        <a href="#join" class="btn btn-black">Choose Household</a>
+      </div>
+      <div class="plan rv">
+        <span class="tag blue">Office</span>
+        <div class="amt">$96</div>
+        <div class="per">Per month · 2.5kg</div>
+        <ul>
+          <li>Bulk bags, fortnightly</li>
+          <li>Grind set to your machine</li>
+          <li>Free shipping, always</li>
+          <li>Invoiced, not card-charged</li>
+          <li>Free brew training session</li>
+        </ul>
+        <a href="#join" class="btn">Choose Office</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAFE -->
+<section id="cafe" style="background:var(--cream-2);border-block:var(--brd)">
+  <div class="wrap visit-grid">
+    <div class="rv">
+      <span class="tag">The café</span>
+      <h2 style="margin:.9rem 0 1.1rem">Come drink it<br>where we made it.</h2>
+      <p>The roastery is at the back of the shop, behind a glass wall. If you come in on a Tuesday you will not be able to hear yourself think, and everything will smell incredible. We consider that a fair trade.</p>
+      <p style="margin-top:1rem">Toasties until two, cardamom buns until they run out, and a bench outside that gets the morning sun.</p>
+      <div class="hours">
+        <div><b>Mon – Fri</b><span>7:00 – 16:00</span></div>
+        <div><b>Saturday</b><span>8:00 – 16:00</span></div>
+        <div><b>Sunday</b><span>8:00 – 14:00</span></div>
+        <div><b>Roast day</b><span class="closed">Tuesday · very loud</span></div>
+      </div>
+      <p style="margin-top:1.6rem;font-weight:700">112 Kettle Lane, Bridgeport Quarter</p>
+    </div>
+    <div class="rv" style="position:relative">
+      <div class="badge" style="bottom:-24px;left:-16px;background:var(--blue);color:var(--cream);transform:rotate(11deg)">Buns<br>till<br>gone</div>
+      <div class="photobox cafe-photo">
+        <img src="assets/cafe.jpg" width="900" height="820" loading="lazy"
+             alt="The Cardinal Roasters café counter, espresso machine under warm pendant lights">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band-photo">
+  <img src="assets/wholesale.jpg" width="1680" height="590" loading="lazy"
+       alt="A barista pouring steamed milk into a cup at the Cardinal counter">
+</div>
+
+<!-- WHOLESALE -->
+<section class="whole" id="wholesale">
+  <div class="wrap">
+    <div class="rv" style="max-width:70ch;margin-inline:auto">
+      <span class="tag" style="background:var(--cream);color:var(--black)">Wholesale</span>
+      <h2 style="margin:1rem 0">Pour our coffee<br>in your place.</h2>
+      <p style="margin-inline:auto">We supply nineteen cafés, three restaurants and one very good bookshop. That includes machine setup, a full day of barista training, dialling-in visits whenever you want them, and a rep who answers the phone. Minimum order is 4kg a week.</p>
+      <a href="#join" class="btn" style="background:var(--cream)">Request a wholesale pack</a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section id="join">
+  <div class="wrap signup-grid">
+    <div class="rv">
+      <span class="tag mustard">Get in touch</span>
+      <h2 style="margin:.9rem 0 1.1rem">Say hello.</h2>
+      <p>Subscriptions, wholesale, a question about grind size, or a complaint about how loud the roaster is on Tuesdays — it all comes to the same inbox and we answer it ourselves.</p>
+      <p style="margin-top:1.4rem"><b>hello@cardinalroasters.example</b><br>(555) 026-7788<br>112 Kettle Lane, Bridgeport Quarter</p>
+      <div style="margin-top:2rem;display:flex;gap:.6rem;flex-wrap:wrap">
+        <span class="tag">Instagram</span><span class="tag red">Newsletter</span><span class="tag green">Roast log</span>
+      </div>
+    </div>
+    <form id="cf" novalidate>
+      <div class="sent" id="sent">Got it — we'll reply within a day, usually two coffees sooner.</div>
+      <div class="pair">
+        <div><label for="nm">Name</label><input id="nm" required placeholder="Sam Okafor"></div>
+        <div><label for="em">Email</label><input id="em" type="email" required placeholder="sam@example.com"></div>
+      </div>
+      <div>
+        <label for="tp">What's this about?</label>
+        <select id="tp">
+          <option>Starting a subscription</option>
+          <option>Wholesale enquiry</option>
+          <option>An order that went wrong</option>
+          <option>Brewing advice</option>
+          <option>Something else entirely</option>
+        </select>
+      </div>
+      <div><label for="ms">Message</label><textarea id="ms" placeholder="Tell us what you need…"></textarea></div>
+      <button type="submit" class="btn btn-red">Send it</button>
+      <p class="note">We answer every message ourselves. No autoresponders, no drip sequence.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="37" height="37" fill="#c8452f" stroke="#f7f0e4" stroke-width="3"/>
+            <path d="M20 9c5 0 9 4.5 9 11s-4 11-9 11-9-4.5-9-11 4-11 9-11Z" fill="#f7f0e4" stroke="#151210" stroke-width="2.5"/>
+            <path d="M20 10c-2.4 3-2.4 17 0 20" stroke="#151210" stroke-width="2.5"/>
+          </svg>
+          Cardinal
+        </a>
+        <p>Small-batch coffee roasted one day a week in Bridgeport Quarter. Since 2014.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#coffee">All coffee</a></li><li><a href="#subscribe">Subscriptions</a></li><li><a href="#coffee">Gear</a></li><li><a href="#wholesale">Wholesale</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#process">How we roast</a></li><li><a href="#cafe">The café</a></li><li><a href="#process">Our farms</a></li><li><a href="#join">Contact</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#join">Shipping</a></li><li><a href="#join">Returns</a></li><li><a href="#join">Brew guides</a></li><li><a href="#join">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Cardinal Roasters. A demonstration template.</span>
+      <span>Privacy · Terms · Roasted on unceded land</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open');});
+
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el);});
+
+document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.reportValidity();return;}
+  var s=document.getElementById('sent');
+  s.style.display='block';this.reset();
+  s.scrollIntoView({block:'center',behavior:'smooth'});
+});
+
+// pause marquee on hover
+var t=document.getElementById('tick');
+t.parentElement.addEventListener('mouseenter',function(){t.style.animationPlayState='paused';});
+t.parentElement.addEventListener('mouseleave',function(){t.style.animationPlayState='running';});
+</script>
+</body>
+</html>
