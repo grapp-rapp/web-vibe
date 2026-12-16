@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Siteloza — Beautiful websites for your business</title>
-<meta name="description" content="Siteloza — I build clean, modern one-page and multi-page websites for people and small businesses, and I keep changing yours until you love it. Message me on WhatsApp. Start from $0." />
+<meta name="description" content="Siteloza — I build clean, modern one-page and multi-page websites for people and small businesses, and I keep changing yours until you love it. Message me on WhatsApp. Websites from $149. Free homepage preview." />
 <meta name="theme-color" content="#05070f" />
 <meta name="keywords" content="Siteloza, site loza, website design, web design, small business website, one page website, landing page, בניית אתרים, עיצוב אתרים, אתר תדמית, סייטלוזה" />
 <meta name="author" content="Siteloza" />
@@ -15,10 +15,10 @@
 <meta property="og:url" content="https://siteloza.vercel.app/" />
 <meta property="og:site_name" content="Siteloza" />
 <meta property="og:title" content="Siteloza — Websites that make your business look great" />
-<meta property="og:description" content="Clean, modern websites built for you. Unlimited changes until you're happy. Looks stunning on phone, tablet and computer." />
+<meta property="og:description" content="Clean, modern websites built for you. Revisions before launch. Looks stunning on phone, tablet and computer." />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Siteloza — Beautiful websites for your business" />
-<meta name="twitter:description" content="Clean, modern websites built for you. Unlimited changes until you are happy." />
+<meta name="twitter:description" content="Clean, modern websites built for you. Revisions before launch." />
 
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
 
@@ -280,7 +280,15 @@
   .card p{ color:var(--muted); margin:0; font-size:1rem; }
 
   /* ---------- Pricing ---------- */
-  .price-card{ display:flex; flex-direction:column; position:relative; }
+  .price-card{ display:flex; flex-direction:column; position:relative; min-width:0; }
+  .pricing-grid{ grid-template-columns:1fr; }
+  @media (min-width:940px){ .pricing-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .price-card .price{ font-size:clamp(2.5rem,4vw,2.9rem); }
+  .price-card .price small{ display:block; font-size:.9rem; margin-top:8px; letter-spacing:0; }
+  .plan-cta{ margin-top:auto; }
+  .price-card .plan-list{ margin-bottom:28px; }
+  .care-card{ margin-top:20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; justify-content:space-between; }
+  .care-card div{ flex:1 1 300px; }
   .price-card.featured{
     background:linear-gradient(170deg,rgba(53,230,255,.11),rgba(47,125,255,.05)), var(--card);
     box-shadow:0 24px 60px -34px var(--glow);
@@ -557,10 +565,10 @@
   "alternateName": ["סייטלוזה", "Site Loza"],
   "logo": "https://siteloza.vercel.app/favicon.svg",
   "url": "https://siteloza.vercel.app/",
-  "description": "Siteloza builds clean, modern websites for people and small businesses — one page or a few — with unlimited changes until you love it.",
+  "description": "Siteloza builds clean, modern websites for people and small businesses — one page or a few — with a free homepage preview and revisions before launch.",
   "email": "gershyrapp@gmail.com",
   "telephone": "+972547595690",
-  "priceRange": "$0–$150",
+  "priceRange": "$149–$499+",
   "areaServed": "IL",
   "availableLanguage": ["English", "Hebrew"],
   "slogan": "Websites that make your business look great — and I don't stop until you love it."
@@ -662,7 +670,7 @@
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg></div>
         <div class="step-num" data-i18n="how.s3num">STEP 3</div>
         <h3 data-i18n="how.s3title">You look — I keep fixing</h3>
-        <p data-i18n="how.s3body">Tell me what to change and I'll change it. Again and again, as many times as it takes, until you're happy with it.</p>
+        <p data-i18n="how.s3body">Tell me what to improve and I'll revise the design within our agreed project scope before launch.</p>
       </article>
     </div>
   </div>
@@ -736,34 +744,46 @@
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow" data-i18n="price.eyebrow">Pricing</span>
-      <h2 data-i18n="price.title">Two ways to pay</h2>
-      <p class="lead" data-i18n="price.lead">Pick whichever one feels right. Both come with unlimited changes.</p>
+      <h2 data-i18n="price.title">A website for every business</h2>
+      <p class="lead" data-i18n="price.lead">See a free homepage preview first. Pick the right package when you're ready to build.</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid pricing-grid">
       <article class="card price-card reveal d1">
-        <div class="plan-name" data-i18n="price.aName">Option A</div>
-        <p class="plan-sub" data-i18n="price.aSub">Pay only if you love it</p>
-        <div class="price">$0 <small data-i18n="price.aUnit">to start</small></div>
-        <ul class="plan-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a1">Start for free — nothing to pay up front.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a2">If you like your website, you pay <strong>$150</strong>.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a3">If you don't want it, you pay nothing at all.</span></li>
-        </ul>
-      </article>
-      <article class="card price-card featured reveal d2">
-        <span class="tag" data-i18n="price.tag">Cheaper in total</span>
-        <div class="plan-name" data-i18n="price.bName">Option B</div>
-        <p class="plan-sub" data-i18n="price.bSub">The cheaper deal</p>
-        <div class="price">$125 <small data-i18n="price.bUnit">in total</small></div>
-        <ul class="plan-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b1">Pay <strong>$50</strong> now to get started.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b2">Then just <strong>$75</strong> more when it's finished.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b3">That's <strong>$25 cheaper</strong> than Option A overall.</span></li>
-          <li class="dim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span data-i18n="price.b4">If you decide not to use it, the $50 isn't refunded.</span></li>
-        </ul>
-      </article>
+<div class="plan-name" data-i18n="price.aName">Starter</div>
+<p class="plan-sub" data-i18n="price.aSub">A beautiful one-page website</p>
+<div class="price">$149 <small data-i18n="price.aUnit">one-time</small></div>
+<ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a1">Custom one-page design</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a2">Mobile, tablet and desktop friendly</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a3">WhatsApp and contact links</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.a4">Revisions before launch</span></li></ul>
+<a href="#contact" class="btn btn-ghost btn-block plan-cta" data-plan="starter" data-i18n="price.aCta">Choose Starter</a>
+</article>
+      <article class="card price-card featured reveal d2"><span class="tag" data-i18n="price.tag">Recommended</span>
+<div class="plan-name" data-i18n="price.bName">Business</div>
+<p class="plan-sub" data-i18n="price.bSub">Everything your business needs</p>
+<div class="price">$299 <small data-i18n="price.bUnit">one-time</small></div>
+<ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b1">Up to 5 custom pages</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b2">Everything in Starter</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b3">Contact enquiry form</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.b4">Basic SEO (titles, descriptions and sitemap)</span></li></ul>
+<a href="#contact" class="btn btn-primary btn-block plan-cta" data-plan="business" data-i18n="price.bCta">Choose Business</a>
+</article>
+      <article class="card price-card reveal d3">
+<div class="plan-name" data-i18n="price.cName">Premium</div>
+<p class="plan-sub" data-i18n="price.cSub">More powerful, more possibilities</p>
+<div class="price">$499+ <small data-i18n="price.cUnit">starting price</small></div>
+<ul class="plan-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.c1">Everything in Business</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.c2">Custom features and functionality</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.c3">Booking integrations where supported</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.c4">Advanced animations and interactions</span></li></ul>
+<a href="#contact" class="btn btn-ghost btn-block plan-cta" data-plan="premium" data-i18n="price.cCta">Discuss Premium</a>
+</article>
     </div>
-    <p class="pricing-footnote reveal" data-i18n="price.footnote">Either way, I keep changing your site until you're happy.</p>
+    <p class="pricing-footnote reveal" data-i18n="price.footnote">Free homepage preview. Once you approve the concept, we'll agree on the package and project scope before building the full website. Domain, hosting and third-party service costs are separate.</p>
+    <div class="card care-card reveal">
+      <div><h3 data-i18n="price.careTitle">Optional ongoing website care</h3><p data-i18n="price.careText">$19–$39/month for agreed small updates and ongoing support. Ask me for details.</p></div>
+      <a class="btn btn-ghost btn-sm" href="#contact" data-plan="care" data-i18n="price.careCta">Ask about maintenance</a>
+    </div>
   </div>
 </section>
 
@@ -773,9 +793,9 @@
     <div class="why reveal">
       <span class="eyebrow" data-i18n="why.eyebrow">Why me</span>
       <h2 data-i18n="why.title">You're not just another ticket</h2>
-      <p data-i18n="why.body">When you work with me, you get one person who actually cares how your website turns out. I'll change it as many times as you want — a different color, another photo, new wording, a whole new look — until it feels right to you. No call centers, no waiting days for an answer: you message me, and I reply fast. And I don't consider the job done until you tell me you love it.</p>
+      <p data-i18n="why.body">When you work with me, you get one person who genuinely cares how your website turns out. I'll refine the design and content with you within the agreed scope before launch. No call centers, no waiting days for an answer: you message me, and I reply fast.</p>
       <ul class="why-points">
-        <li data-i18n="why.p1">♾️ Unlimited changes</li>
+        <li data-i18n="why.p1">♾️ Revisions before launch</li>
         <li data-i18n="why.p2">👋 Personal service</li>
         <li data-i18n="why.p3">⚡ Fast replies</li>
         <li data-i18n="why.p4">🖥️ Phone, tablet &amp; computer</li>
@@ -821,7 +841,7 @@
       </details>
       <details class="faq-item">
         <summary><span data-i18n="faq.q3">Can I make changes later?</span><span class="faq-ico" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p data-i18n="faq.a3">Absolutely — changes are the whole idea. You tell me what to change and I change it, with no limit, until you're happy.</p></div>
+        <div class="faq-a"><p data-i18n="faq.a3">I'll work with you on revisions within the agreed project scope until launch. After launch, you can request individual updates or ask about an optional maintenance plan.</p></div>
       </details>
       <details class="faq-item">
         <summary><span data-i18n="faq.q4">Is the website mine?</span><span class="faq-ico" aria-hidden="true"></span></summary>
@@ -829,7 +849,11 @@
       </details>
       <details class="faq-item">
         <summary><span data-i18n="faq.q5">Can you get it online for me?</span><span class="faq-ico" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p data-i18n="faq.a5">Happily. I'll help you put the site online and connect it to your own domain name, step by step.</p></div>
+        <div class="faq-a"><p data-i18n="faq.a5">Yes! I can publish your finished website online and help connect your own domain. Domain and hosting fees, if needed, are separate.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq.q6">Will my website appear on Google?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p data-i18n="faq.a6">A website can be online before it appears in Google Search. Business and Premium include basic SEO to help Google understand your site. Submitting your site to Google Search Console can help, but Google decides if and when it appears and how it ranks. We can discuss Search Console separately if you need help.</p></div>
       </details>
     </div>
   </div>
@@ -858,11 +882,11 @@
           <div class="field select-wrap">
             <label for="f-interest" data-i18n="contact.lblInterest">What kind of website do you want?</label>
             <select id="f-interest" name="interest">
-              <option data-i18n="contact.opt1">A one-page website</option>
-              <option data-i18n="contact.opt2">A website with a few pages</option>
-              <option data-i18n="contact.opt3">A website for my business</option>
-              <option data-i18n="contact.opt4">A personal website</option>
-              <option data-i18n="contact.opt5">Not sure yet — let's talk</option>
+              <option value="starter" data-i18n="contact.opt1">Starter — $149</option>
+              <option value="business" data-i18n="contact.opt2">Business — $299</option>
+              <option value="premium" data-i18n="contact.opt3">Premium — from $499</option>
+              <option value="care" data-i18n="contact.opt4">Website maintenance — $19–$39/month</option>
+              <option value="unsure" data-i18n="contact.opt5">Not sure yet — let's talk</option>
             </select>
           </div>
           <div class="field">
@@ -928,16 +952,42 @@
       'how.eyebrow':'How it works','how.title':'Three simple steps','how.lead':'No forms to fill out, no technical stuff. Just tell me what you need.',
       'how.s1num':'STEP 1','how.s1title':'Tell me what you want','how.s1body':"Send me a message and describe your business and the kind of website you have in mind — one page or a few. That's all I need to start.",
       'how.s2num':'STEP 2','how.s2title':'I build your website','how.s2body':'I design and build a clean, modern site for you — one that looks stunning on phones, tablets and computers alike.',
-      'how.s3num':'STEP 3','how.s3title':'You look — I keep fixing','how.s3body':"Tell me what to change and I'll change it. Again and again, as many times as it takes, until you're happy with it.",
-      'price.eyebrow':'Pricing','price.title':'Two ways to pay','price.lead':'Pick whichever one feels right. Both come with unlimited changes.',
-      'price.aName':'Option A','price.aSub':'Pay only if you love it','price.aUnit':'to start',
-      'price.a1':'Start for free — nothing to pay up front.','price.a2':'If you like your website, you pay <strong>$150</strong>.','price.a3':"If you don't want it, you pay nothing at all.",
-      'price.tag':'Cheaper in total','price.bName':'Option B','price.bSub':'The cheaper deal','price.bUnit':'in total',
-      'price.b1':'Pay <strong>$50</strong> now to get started.','price.b2':"Then just <strong>$75</strong> more when it's finished.",'price.b3':"That's <strong>$25 cheaper</strong> than Option A overall.",'price.b4':"If you decide not to use it, the $50 isn't refunded.",
-      'price.footnote':'Either way, I keep changing your site until you\'re happy.',
+      'how.s3num':'STEP 3','how.s3title':'You look — I keep fixing','how.s3body':"Tell me what to improve and I'll revise the design within our agreed project scope before launch.",
+      'price.eyebrow':"Pricing",
+      'price.title':"A website for every business",
+      'price.lead':"See a free homepage preview first. Pick the right package when you're ready to build.",
+      'price.aName':"Starter",
+      'price.aSub':"A beautiful one-page website",
+      'price.aUnit':"one-time",
+      'price.a1':"Custom one-page design",
+      'price.a2':"Mobile, tablet and desktop friendly",
+      'price.a3':"WhatsApp and contact links",
+      'price.a4':"Revisions before launch",
+      'price.aCta':"Choose Starter",
+      'price.tag':"Recommended",
+      'price.bName':"Business",
+      'price.bSub':"Everything your business needs",
+      'price.bUnit':"one-time",
+      'price.b1':"Up to 5 custom pages",
+      'price.b2':"Everything in Starter",
+      'price.b3':"Contact enquiry form",
+      'price.b4':"Basic SEO (titles, descriptions and sitemap)",
+      'price.bCta':"Choose Business",
+      'price.cName':"Premium",
+      'price.cSub':"More powerful, more possibilities",
+      'price.cUnit':"starting price",
+      'price.c1':"Everything in Business",
+      'price.c2':"Custom features and functionality",
+      'price.c3':"Booking integrations where supported",
+      'price.c4':"Advanced animations and interactions",
+      'price.cCta':"Discuss Premium",
+      'price.footnote':"Free homepage preview. Once you approve the concept, we'll agree on the package and project scope before building the full website. Domain, hosting and third-party service costs are separate.",
+      'price.careTitle':"Optional ongoing website care",
+      'price.careText':"$19–$39/month for agreed small updates and ongoing support. Ask me for details.",
+      'price.careCta':"Ask about maintenance",
       'why.eyebrow':'Why me','why.title':"You're not just another ticket",
-      'why.body':"When you work with me, you get one person who actually cares how your website turns out. I'll change it as many times as you want — a different color, another photo, new wording, a whole new look — until it feels right to you. No call centers, no waiting days for an answer: you message me, and I reply fast. And I don't consider the job done until you tell me you love it.",
-      'why.p1':'♾️ Unlimited changes','why.p2':'👋 Personal service','why.p3':'⚡ Fast replies','why.p4':'🖥️ Phone, tablet & computer','why.p5':'📄 One page or a few',
+      'why.body':"When you work with me, you get one person who genuinely cares how your website turns out. I'll refine the design and content with you within the agreed scope before launch. No call centers, no waiting days for an answer: you message me, and I reply fast.",
+      'why.p1':"♾️ Revisions before launch",'why.p2':'👋 Personal service','why.p3':'⚡ Fast replies','why.p4':'🖥️ Phone, tablet & computer','why.p5':'📄 One page or a few',
       'nav.work':'Examples',
       'work.eyebrow':'My work','work.title':"Example sites I've built",
       'work.lead':'Four full websites, four different styles — tap any one to open it live.',
@@ -953,13 +1003,15 @@
       'faq.eyebrow':'FAQ','faq.title':'Good questions, simple answers',
       'faq.q1':'How long does it take?','faq.a1':'Usually just a few days. Once you send me your details I get started, and most sites have a first version ready within a day or two.',
       'faq.q2':'What do you need from me?','faq.a2':"Just a few words about your business, and — if you have them — your logo, photos and any text. Don't have those yet? No problem, we'll manage without.",
-      'faq.q3':'Can I make changes later?','faq.a3':"Absolutely — changes are the whole idea. You tell me what to change and I change it, with no limit, until you're happy.",
+      'faq.q3':'Can I make changes later?','faq.a3':"I'll work with you on revisions within the agreed project scope until launch. After launch, you can request individual updates or ask about an optional maintenance plan.",
       'faq.q4':'Is the website mine?','faq.a4':"Yes, completely. It's your website and you can do whatever you like with it.",
-      'faq.q5':'Can you get it online for me?','faq.a5':"Happily. I'll help you put the site online and connect it to your own domain name, step by step.",
+      'faq.q5':'Can you get it online for me?','faq.a5':"Yes! I can publish your finished website online and help connect your own domain. Domain and hosting fees, if needed, are separate.",
+      'faq.q6':"Will my website appear on Google?",
+      'faq.a6':"A website can be online before it appears in Google Search. Business and Premium include basic SEO to help Google understand your site. Submitting your site to Google Search Console can help, but Google decides if and when it appears and how it ranks. Search Console setup is available by arrangement.",
       'contact.eyebrow':'Contact','contact.title':"Let's build your website",'contact.lead':"Leave your details and I'll get back to you fast — it costs nothing to ask.",
       'contact.formTitle':'Leave your details','contact.lblName':'Full name','contact.phName':"What's your name?",
       'contact.lblPhone':'Phone <span class="opt">(optional)</span>','contact.lblInterest':'What kind of website do you want?',
-      'contact.opt1':'A one-page website','contact.opt2':'A website with a few pages','contact.opt3':'A website for my business','contact.opt4':'A personal website','contact.opt5':"Not sure yet — let's talk",
+      'contact.opt1':"Starter — $149",'contact.opt2':"Business — $299",'contact.opt3':"Premium — from $499",'contact.opt4':"Website maintenance — $19–$39/month",'contact.opt5':"Not sure yet — let's talk",
       'contact.lblMsg':'Message','contact.phMsg':'Tell me a little about your business or ask me anything here',
       'contact.btnWa':'Send via WhatsApp','contact.btnEmail':'Or send by email',
       'contact.hint':'The button opens WhatsApp with your message ready — <strong>just hit send</strong>.',
@@ -975,16 +1027,42 @@
       'how.eyebrow':'איך זה עובד','how.title':'שלושה צעדים פשוטים','how.lead':'בלי טפסים ובלי כאב ראש טכני — פשוט תגידו לי מה בא לכם.',
       'how.s1num':'שלב 1','how.s1title':'מספרים לי מה רוצים','how.s1body':'שולחים לי הודעה עם כמה מילים על העסק ועל האתר שבא לכם — עמוד אחד או כמה. זה כל מה שצריך כדי להתחיל.',
       'how.s2num':'שלב 2','how.s2title':'אני בונה לכם אתר','how.s2body':'אני מעצב ובונה לכם אתר נקי ומודרני — כזה שנראה מצוין בטלפון, בטאבלט ובמחשב.',
-      'how.s3num':'שלב 3','how.s3title':'אתם מסתכלים — ואני מתקן','how.s3body':'אומרים לי מה לשנות ואני משנה. שוב ושוב, כמה שצריך, עד שאתם מרוצים.',
-      'price.eyebrow':'מחירים','price.title':'שתי דרכים לשלם','price.lead':'בחרו מה שמתאים לכם. בשתיהן יש שינויים ללא הגבלה.',
-      'price.aName':'מסלול א׳','price.aSub':'משלמים רק אם אהבתם','price.aUnit':'להתחלה',
-      'price.a1':'מתחילים בחינם — בלי לשלם כלום מראש.','price.a2':'אם אהבתם את האתר, אתם משלמים <strong>150$</strong>.','price.a3':'אם לא בא לכם — לא משלמים כלום.',
-      'price.tag':'זול יותר בסה״כ','price.bName':'מסלול ב׳','price.bSub':'העסקה המשתלמת','price.bUnit':'בסה״כ',
-      'price.b1':'משלמים <strong>50$</strong> עכשיו כדי להתחיל.','price.b2':'ואז עוד <strong>75$</strong> בלבד כשהאתר מוכן.','price.b3':'זה <strong>25$ פחות</strong> ממסלול א׳ בסך הכול.','price.b4':'אם החלטתם לא להשתמש בו, ה־50$ לא מוחזרים.',
-      'price.footnote':'כך או כך, אני ממשיך לשנות את האתר עד שתהיו מרוצים.',
+      'how.s3num':'שלב 3','how.s3title':'אתם מסתכלים — ואני מתקן','how.s3body':"ספרו לי מה תרצו לשפר ואעדכן את העיצוב במסגרת היקף הפרויקט שסיכמנו לפני ההשקה.",
+      'price.eyebrow':"מחירים",
+      'price.title':"אתר שמתאים לכל עסק",
+      'price.lead':"קבלו תצוגה מקדימה של דף הבית ללא תשלום ובחרו את החבילה שמתאימה לכם כשאתם מוכנים.",
+      'price.aName':"בסיסי",
+      'price.aSub':"אתר יפהפה בעמוד אחד",
+      'price.aUnit':"חד פעמי",
+      'price.a1':"עיצוב מותאם אישית בעמוד אחד",
+      'price.a2':"התאמה לנייד, טאבלט ומחשב",
+      'price.a3':"קישורי וואטסאפ ויצירת קשר",
+      'price.a4':"תיקונים לפני ההשקה",
+      'price.aCta':"בחירת החבילה הבסיסית",
+      'price.tag':"מומלץ",
+      'price.bName':"עסקי",
+      'price.bSub':"כל מה שהעסק שלכם צריך",
+      'price.bUnit':"חד פעמי",
+      'price.b1':"עד 5 עמודים בעיצוב אישי",
+      'price.b2':"כל מה שכלול בחבילה הבסיסית",
+      'price.b3':"טופס יצירת קשר",
+      'price.b4':"SEO בסיסי (כותרות, תיאורים ומפת אתר)",
+      'price.bCta':"בחירת החבילה העסקית",
+      'price.cName':"פרימיום",
+      'price.cSub':"יותר יכולות, יותר אפשרויות",
+      'price.cUnit':"מחיר התחלתי",
+      'price.c1':"כל מה שכלול בחבילה העסקית",
+      'price.c2':"תכונות ופונקציונליות מותאמות אישית",
+      'price.c3':"שילוב מערכות להזמנת תורים, לפי האפשרויות",
+      'price.c4':"אנימציות ואינטראקציות מתקדמות",
+      'price.cCta':"בואו נדבר על פרימיום",
+      'price.footnote':"תצוגה מקדימה של דף הבית בחינם. לאחר אישור העיצוב, נסכם את החבילה ואת היקף הפרויקט לפני בניית האתר המלא. עלויות דומיין, אחסון ושירותי צד שלישי בנפרד.",
+      'price.careTitle':"תחזוקת אתר שוטפת לבחירה",
+      'price.careText':"19–39 דולר לחודש עבור עדכונים קטנים ותמיכה לפי הסיכום בינינו. פנו אליי לפרטים.",
+      'price.careCta':"פרטים על תחזוקה",
       'why.eyebrow':'למה אני','why.title':'אתם לא עוד מספר בתור',
-      'why.body':'כשעובדים איתי, מקבלים אדם אחד שבאמת אכפת לו איך האתר שלכם ייצא. אני אשנה אותו כמה פעמים שתרצו — צבע אחר, תמונה נוספת, ניסוח חדש, עיצוב אחר לגמרי — עד שירגיש לכם נכון. בלי מוקדים ובלי לחכות ימים לתשובה: אתם שולחים הודעה, ואני עונה מהר. ואני לא מסיים את העבודה עד שתגידו שאתם מתים על זה.',
-      'why.p1':'♾️ שינויים ללא הגבלה','why.p2':'👋 שירות אישי','why.p3':'⚡ תשובות מהירות','why.p4':'🖥️ טלפון, טאבלט ומחשב','why.p5':'📄 עמוד אחד או כמה',
+      'why.body':"כשעובדים איתי, מקבלים אדם אחד שבאמת אכפת לו איך האתר ייצא. נשפר יחד את העיצוב והתוכן במסגרת שסיכמנו לפני ההשקה. בלי מוקדים ובלי לחכות ימים לתשובה: אתם שולחים הודעה ואני עונה מהר.",
+      'why.p1':"♾️ תיקונים לפני ההשקה",'why.p2':'👋 שירות אישי','why.p3':'⚡ תשובות מהירות','why.p4':'🖥️ טלפון, טאבלט ומחשב','why.p5':'📄 עמוד אחד או כמה',
       'nav.work':'דוגמאות',
       'work.eyebrow':'עבודות','work.title':'אתרים לדוגמה שבניתי',
       'work.lead':'ארבעה אתרים מלאים, ארבעה סגנונות שונים — הקליקו על כל אחד כדי לפתוח אותו.',
@@ -1000,13 +1078,15 @@
       'faq.eyebrow':'שאלות נפוצות','faq.title':'שאלות טובות, תשובות פשוטות',
       'faq.q1':'כמה זמן זה לוקח?','faq.a1':'בדרך כלל כמה ימים בלבד. ברגע שאתם שולחים לי את הפרטים אני מתחיל, ורוב האתרים מוכנים לגרסה ראשונה תוך יום־יומיים.',
       'faq.q2':'מה אתם צריכים ממני?','faq.a2':'רק כמה מילים על העסק, ואם יש לכם — לוגו, תמונות וטקסטים. אין לכם עדיין? לא נורא, נסתדר גם בלי.',
-      'faq.q3':'אפשר לשנות דברים אחר כך?','faq.a3':'בטח — שינויים הם כל הרעיון. אתם אומרים מה לשנות ואני משנה, בלי הגבלה, עד שאתם מרוצים.',
+      'faq.q3':'אפשר לשנות דברים אחר כך?','faq.a3':"נבצע תיקונים במסגרת הפרויקט שסיכמנו עד ההשקה. לאחר ההשקה, אפשר לבקש עדכונים בנפרד או לברר על מסלול תחזוקה לבחירה.",
       'faq.q4':'האתר שלי?','faq.a4':'כן, לגמרי. זה האתר שלכם ואתם יכולים לעשות איתו מה שתרצו.',
-      'faq.q5':'אתה יכול להעלות אותו לאוויר?','faq.a5':'בשמחה. אני אעזור לכם להעלות את האתר לאינטרנט ולחבר אותו לשם דומיין משלכם, שלב אחרי שלב.',
+      'faq.q5':'אתה יכול להעלות אותו לאוויר?','faq.a5':"כן! אוכל להעלות את האתר המוכן לאינטרנט ולעזור לחבר אותו לדומיין משלכם. עלויות הדומיין והאחסון, במידת הצורך, הן בנפרד.",
+      'faq.q6':"האם האתר שלי יופיע בגוגל?",
+      'faq.a6':"אתר יכול להיות באינטרנט לפני שהוא מופיע בתוצאות החיפוש בגוגל. חבילות עסקי ופרימיום כוללות SEO בסיסי שעוזר לגוגל להבין את האתר. הגשת האתר דרך Google Search Console יכולה לעזור, אך גוגל מחליטה אם ומתי האתר יופיע ובאיזה דירוג. אם תצטרכו עזרה עם Search Console, נוכל לדבר על כך בנפרד.",
       'contact.eyebrow':'צור קשר','contact.title':'בואו נבנה לכם אתר','contact.lead':'השאירו פרטים ואחזור אליכם מהר — לשאול לא עולה כלום.',
       'contact.formTitle':'השאירו פרטים','contact.lblName':'שם מלא','contact.phName':'איך קוראים לכם?',
       'contact.lblPhone':'טלפון <span class="opt">(לא חובה)</span>','contact.lblInterest':'איזה אתר תרצו?',
-      'contact.opt1':'אתר של עמוד אחד','contact.opt2':'אתר עם כמה עמודים','contact.opt3':'אתר לעסק שלי','contact.opt4':'אתר אישי','contact.opt5':'עדיין לא בטוח/ה — בואו נדבר',
+      'contact.opt1':"בסיסי — $149",'contact.opt2':"עסקי — $299",'contact.opt3':"פרימיום — החל מ־$499",'contact.opt4':"תחזוקת אתר — 19–39 דולר לחודש",'contact.opt5':"עדיין לא בטוח/ה — בואו נדבר",
       'contact.lblMsg':'הודעה','contact.phMsg':'ספרו לי קצת על העסק, או שאלו אותי כל דבר כאן',
       'contact.btnWa':'שליחה בוואטסאפ','contact.btnEmail':'או שליחה במייל',
       'contact.hint':'הכפתור פותח את וואטסאפ עם ההודעה מוכנה — <strong>רק ללחוץ שליחה</strong>.',
@@ -1045,6 +1125,12 @@
     applyLang(CURRENT_LANG === 'he' ? 'en' : 'he');
   });
 
+  // Pricing buttons choose the matching enquiry option; the form remains editable.
+  document.querySelectorAll('[data-plan]').forEach(function(button){
+    button.addEventListener('click',function(){
+      document.getElementById('f-interest').value=button.getAttribute('data-plan');
+    });
+  });
   /* ---------------- Scroll reveal ---------------- */
   var nav = document.getElementById('nav');
   var items = document.querySelectorAll('.reveal');
@@ -1101,7 +1187,7 @@
 
   function buildMessage() {
     var he = (CURRENT_LANG === 'he');
-    var name = val('f-name'), phone = val('f-phone'), interest = val('f-interest'), message = val('f-message');
+    var name = val('f-name'), phone = val('f-phone'), interest = document.getElementById('f-interest').selectedOptions[0].textContent.trim(), message = val('f-message');
     var lines = [ he ? 'היי Siteloza! אשמח לאתר.' : "Hi Siteloza! I'd like a website." ];
     if (name)     lines.push((he ? 'שם: ' : 'Name: ') + name);
     if (phone)    lines.push((he ? 'טלפון: ' : 'Phone: ') + phone);
